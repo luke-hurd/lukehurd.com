@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coke × Marvel — Can Tracking That Greenlit the Project — Work — Luke Hurd</title>
+  <meta name="description" content="Coca-Cola × Marvel: dozens of hero cans with a scrappy cylindrical AR demo that proved tracking could stick to a curve — and greenlit production. Strategy + prototyping.">
+  <meta property="og:title" content="Coke × Marvel — Can Tracking That Greenlit the Project">
+  <meta property="og:description" content="The portrait demo that proved AR could track a cylinder. Dozens of cans, heroes vs villains — strategy and scrappy prototyping that moved it from deck to production.">
+  <meta property="og:image" content="https://www.lukehurd.com/images/work/coke-marvel-1.jpg">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../images/fusion.jpg" type="image/jpeg">
+  <style>
+    .cs-hero{padding-bottom:2rem;border-bottom:1px solid var(--gray-200)}
+    .cs-hero__eyebrow{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)}
+    .cs-hero__eyebrow i{width:8px;height:8px;background:var(--pink);border-radius:50%;display:inline-block}
+    .cs-hero h1{margin-top:.6rem;max-width:16ch}.cs-hero__lede{margin-top:.85rem;max-width:60ch;color:var(--gray-700);font-size:1.05rem;line-height:1.6}
+    .cs-hero__meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--gray-200)}
+    .cs-hero__meta dt{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:.2rem}
+    .cs-hero__meta dd{font-size:.9rem;color:var(--gray-900)}@media(max-width:700px){.cs-hero__meta{grid-template-columns:1fr 1fr}}
+    .cs-body{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;margin-top:2rem}@media(max-width:900px){.cs-body{grid-template-columns:1fr}}
+    .cs-prose h2{font-size:1.55rem;margin:2rem 0 .6rem}.cs-prose h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+    .cs-prose p{color:var(--gray-700);line-height:1.75;margin-bottom:.9rem}.cs-prose ul{margin:.5rem 0 1rem 1.2rem;color:var(--gray-700);line-height:1.7}.cs-prose li{margin-bottom:.35rem}
+    .cs-callout{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;padding:1rem 1.1rem;margin:1rem 0}
+    .cs-callout__label{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:.35rem}
+    .cs-sidebar{position:sticky;top:5.5rem;align-self:start;display:flex;flex-direction:column;gap:1rem}
+    .cs-card{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;overflow:hidden}
+    .cs-card__head{padding:.85rem 1rem .75rem;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;align-items:center}
+    .cs-card__head span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)}
+    .cs-card__body{padding:1rem}.artifact{display:grid;gap:.5rem}.artifact__media{position:relative;background:var(--cream-dark);border-radius:8px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--gray-200)}
+    .artifact__media--portrait{aspect-ratio:9/16}
+    .artifact__media img,.artifact__media video{width:100%;height:100%;object-fit:cover;display:block}.artifact__cap{font-size:.82rem;color:var(--gray-500)}.artifact__cap strong{color:var(--gray-900);font-weight:600}
+    .tech{display:flex;flex-wrap:wrap;gap:.35rem}.tech span{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:var(--cream);border:1px solid var(--gray-200);padding:.3rem .55rem;border-radius:999px}
+    .cs-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--gray-200)}.cs-nav a{font-size:.9rem;text-decoration:none;display:inline-flex;gap:.35rem;align-items:center}.cs-nav a:hover{color:var(--pink)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="site-header__inner wrap"><a class="site-logo" href="/">Luke Hurd</a><nav class="site-nav" aria-label="Primary"><ul><li><a href="/#software">Software</a></li><li><a href="/work/" aria-current="page">Work</a></li><li><a href="/#about">About</a></li><li><a href="/#live">Live</a></li><li><a href="/#press">Press</a></li></ul></nav></div></header>
+  <main id="main">
+    <article class="wrap" style="padding-top:2rem;">
+      <p style="font-size:.82rem;margin-bottom:1rem;"><a href="../">← All work</a> <span style="color:var(--gray-400)">/</span> Coke × Marvel</p>
+      <header class="cs-hero">
+        <div class="cs-hero__eyebrow"><span><i></i> Coca-Cola × Marvel</span><span>2023</span><span>LH-W-04 · AR · Cylindrical Tracking</span></div>
+        <h1>The scrappy demo that <span class="serif-italic">greenlit</span> the whole thing</h1>
+        <p class="cs-hero__lede">Dozens of Coca-Cola cans featured Marvel superheroes and villains — scan one, pit characters against each other in AR. My role was strategy and prototyping. The portrait video is the rough proof-of-concept I made to show that AR could actually track to a cylindrical can. That scrappy little demo is what pushed the whole project from concept into production.</p>
+        <dl class="cs-hero__meta"><div><dt>Client / Context</dt><dd>Coca-Cola × Marvel — CPG + Entertainment</dd></div><div><dt>Role</dt><dd>Strategist / Prototyper — tracking proof</dd></div><div><dt>Platform</dt><dd>Augmented Reality · Cylindrical tracking</dd></div><div><dt>Outcome</dt><dd>Concept → greenlit production via demo</dd></div></dl>
+      </header>
+      <div class="cs-body">
+        <div class="cs-prose">
+          <h2>Why it existed</h2>
+          <p>The Coca-Cola × Marvel collaboration was a packaging-first idea: limited-edition cans, each hero or villain rendered in the house style of their comic, spread across dozens of SKUs. The business question was how to make a collectible can feel interactive without turning it into a QR code you scan once and forget. AR was the obvious answer — point your phone at a can and the character does something — but the creative question was harder: is that actually fun beyond the first scan? And the technical question was harder still: can you reliably track AR to a cylinder?</p>
+          <p>Cylindrical tracking is a known hard case. Flat image targets assume a plane. A soda can is a curved, reflective, partially occluded surface that lives in a hand, not on a table. The hand covers a third of the label. The can sweats. The specular highlight from overhead retail lighting blows out the art you need the tracker to see. And you have to support dozens of different labels — different color palettes, different character illustrations — not a single hero image you've optimized to death.</p>
+          <p>The concept was beautiful in the deck. The risk was that engineering would kill it in week two with "tracking isn't stable enough for a consumer product." My job was to prove that it was — or to prove it wasn't — before the team burned production time and Marvel approval cycles on an idea that couldn't survive a grocery aisle.</p>
+
+          <h2>What shipped</h2>
+          <p>What shipped was a portrait proof-of-concept video and a written strategy that together reframed the project as shippable. The video was deliberately unpolished: handheld, one can, one phone, overhead kitchen light, no compositing. You see my hand rotating the can and the AR content sticking to its surface — not perfectly, but convincingly enough that a room full of brand and studio stakeholders could extrapolate to "yes, this works."</p>
+          <p>The strategic layer mattered as much as the demo. I wrote the recommendation that turned "AR characters on cans" into a collectible system:</p>
+          <ul>
+            <li><strong>Pair to play</strong> — scanning two different cans pits characters against each other (hero vs villain, hero vs hero) so collecting drives replay, not just ownership.</li>
+            <li><strong>Stackable unlocks</strong> — each new character you scan adds to a roster; effects are character-specific but share a common stage so quality scales with set size without multiplying asset work linearly.</li>
+            <li><strong>To-comb meet "wow" threshold vs. QR falloff</strong> — the AR needed to earn its friction. A static 3D model standing on the can would be scanned once. Character-vs-character with light VFX and a sound sting would be scanned, shown to a friend, and scanned again with a new can. That distinction justified the production cost.</li>
+          </ul>
+          <div class="cs-callout"><div class="cs-callout__label">What the demo actually showed</div><p style="margin:0;">Not a finished effect — a tracking feasibility proof. One can, one character, occlusion handling as your thumb slides over the label, rotation persistence when only the red Coca-Cola script is visible. The grain and wobble were the point: if it sticks here, it'll stick on set.</p></div>
+          <p>Beyond the demo, the production system that was greenlit used a cylindrical tracker per can variant, shared 3D/vFX templates, and a lightweight backend that could associate any Coke×Marvel can to its character without a hard app update for each new drop — important for a program that rolled out across regions and retailers on different timelines.</p>
+
+          <h2>How it was made</h2>
+          <h3>The tracker problem</h3>
+          <p>A cylinder unwrapped is a rectangle, but a camera sees a foreshortened label with a bright specular bar down the middle. I started by photographing the same can at 12 rotational increments under three lighting conditions (diffuse overhead, direct spot, natural window) and treating the unwrapped label artwork as the source for an image-target variant that emphasized high-frequency detail in the middle band where tracking actually has signal. Coca-Cola's script logo, surprisingly, is a terrible tracker — too uniform, too red, low feature density — so the character illustration, which is dense and detailed, became the primary feature region. The red field became the confirmation signal ("you're on a Coke can") not the tracking signal.</p>
+          <h3>Rapid prototype vs. production tracker</h3>
+          <p>The scrappy demo used a single-can image target with tolerance cranked up and aggressive smoothing so rotation looked continuous even when a frame dropped. It wasn't the right production architecture — the real system needed cylindrical tracking or a multi-target fusion that could hand off as the can rotated — but it was the right <em>decision</em> architecture: fast, visible, honest about its limits on camera. I'd show the moments it slipped (fast roll, thumb completely covering the face) and then show that it recovered without restarting. Stakeholders trusted it because it showed its failure.</p>
+
+          <h3>What made the pitch land</h3>
+          <p>Three choices made the demo persuasive where a more polished but more abstract prototype would have failed:</p>
+          <ul>
+            <li><strong>Real can, real hand, real light.</strong> No 3D can mockup. The point was to prove it worked on the object people actually buy, held the way they actually hold it.</li>
+            <li><strong>Portrait framing.</strong> The demo was shot vertically, the way a consumer would scan at a table or in a store aisle. A horizontal studio shot would have felt like an ad; vertical felt like a person trying it.</li>
+            <li><strong>One character, one minute, one take.</strong> No cuts. You watch it stick and you watch it recover when I deliberately cover half the can. A 15-second sizzle would have hidden the risk; a continuous take surfaced it and still passed.</li>
+          </ul>
+
+          <h3>Strategy around the demo</h3>
+          <p>The written recommendation that accompanied the video covered things the video couldn't: Marvel approval workflow (character likeness has rules that affect which poses and VFX are approvable), SKU explosion (dozens of cans means you need a content pipeline, not a single heroic effect), and the "leave-behind" problem — what the user does after the AR moment ends. We proposed shareables that were recorded automatically (3-second auto-capture of the character pop + versus screen) because asking a user to manually screen-record kills sharing by an order of magnitude.</p>
+
+          <h2>Tradeoffs</h2>
+          <ul>
+            <li><strong>Rough vs. polished</strong> — the instinct is to polish before you show. I shipped the demo intentionally rough to prove the <em>tracking</em>, not the <em>render</em>. A beautiful render on an unstable tracker would have read as fake; a basic cube sticking solidly to a real can read as real.</li>
+            <li><strong>Single-tracker proof vs. fleet-scale system</strong> — the greenlight demo proved one can could track. The production system needed dozens, with a model-weight budget that still fit in a scan-to-play flow without a 30MB download per character. We spec'd shared rigs and effect templates so new characters were data, not new code.</li>
+            <li><strong>Handheld vs. tabletop</strong> — detecting a can in a hand is harder than on a table (less stable, more occlusion) but that's how people actually use cans. We optimized for the handheld case and let tabletop be the easy win, not the other way around. A can on a table demos great and dies in a store.</li>
+            <li><strong>IP respect vs. maximal VFX</strong> — Marvel characters have style guides that limit how far you can push a "versus" animation without crossing into non-approved likeness territory. We kept character motion to what could be approved at scale (entrance, idle, clash VFX, exit) rather than a full choreographed fight that would have been bespoke per pair and unapprovable at SKU count.</li>
+          </ul>
+
+          <h2>What broke or what I'd do next</h2>
+          <p>What broke first was reflective cans under retail spotlights. The demo's apartment lighting was forgiving; the fluorescent aisle at Target is not. The specular bar on an aluminum can can wipe the very feature the tracker needs at the moment you need it most. We iterated the artwork briefing to the design team: increase contrast and detail density in the central 60% of the wrap (the "tracker band"), avoid long horizontal gradients that wash out under a single highlight, and keep critical character face/features inside that band rather than wrapped fully around the side where they're rarely seen.</p>
+          <p>What broke second was the hand itself. In user testing, people naturally cradle the can with fingers over the character's face — the most trackable region. We tried instruction ("hold the bottom third") and it didn't stick. So we redesigned the expected hold: the tracking features were distributed to be recoverable from any 60-degree visible band, and the AR content was anchored to the can's center axis rather than to a specific feature point, so even when the face was covered the effect stayed roughly correct and snapped back to precise when revealed.</p>
+          <p>What I'd prototype next: markerless cylinder estimation without per-SKU image targets. The per-can target approach scales linearly with SKUs and requires an asset update for every new character. A true cylinder detector that finds "this is a Coke can" geometrically and then classifies the wrapped art via a small on-device classifier would decouple tracking from packaging — you ship the detector once and new cans are just new labels. The resolution and compute for that are tight on older Android, but an edge-assisted classifier (on-device coarse, server-confirmed) could make it viable without murdering the scan latency.</p>
+          <p>What the experience taught me and still shapes how I pitch: the most powerful greenlight artifact is rarely the prettiest. It's the one most honest about the hard part. A 45-second vertical video of a real can in a real hand, wobbling and recovering, did more work than any deck's promise of "cylindrical tracking" ever could. Teams greenlight what they can see themselves doing — holding a Coke, pointing a phone, watching something stick. Give them that, and the rest of the deck becomes budget logistics instead of belief.</p>
+        </div>
+        <aside class="cs-sidebar">
+          <div class="cs-card"><div class="cs-card__head"><span>At a glance</span><span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;">LH-W-04</span></div><div class="cs-card__body"><p style="font-size:.9rem;color:var(--gray-700);line-height:1.6;margin-bottom:.75rem;">Packaging as platform — how a shaky portrait demo beat a polished deck by proving the hard part in public.</p><div class="tech"><span>AR</span><span>Cylindrical Tracking</span><span>Prototype</span><span>CPG</span></div><div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;"><a class="btn btn--primary" href="https://www.coca-cola.com/" target="_blank" rel="noopener">Coca-Cola →</a></div></div></div>
+          <div class="cs-card"><div class="cs-card__head"><span>Artifacts</span><span>tap to play</span></div><div class="cs-card__body" style="display:grid;gap:.85rem;">
+            <div class="artifact"><div class="artifact__media"><img src="../../images/work/coke-marvel-1.jpg" alt="Coke × Marvel finished"><button style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.18);border:none;cursor:pointer;" data-video="/videos/work-web/coke-marvel.mp4" data-caption="Coca-Cola × Marvel — the finished product"><span style="background:#fff;border-radius:999px;padding:.55rem .7rem;font-weight:700;">▶ Play</span></button></div><div class="artifact__cap"><strong>Finished</strong> · the product as released</div></div>
+            <div class="artifact"><div class="artifact__media artifact__media--portrait"><img src="../../images/work/coke-marvel-demo-1.jpg" alt="Coke × Marvel scrappy demo"><button style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.18);border:none;cursor:pointer;" data-video="/videos/work-web/coke-marvel-demo.mp4" data-caption="Coca-Cola × Marvel — the scrappy demo that greenlit it"><span style="background:#fff;border-radius:999px;padding:.55rem .7rem;font-weight:700;">▶ Play</span></button></div><div class="artifact__cap"><strong>The demo</strong> · portrait proof, hand + can</div></div>
+          </div></div>
+          <div class="cs-card" style="padding:1rem;font-size:.82rem;color:var(--gray-500);"><strong style="color:var(--gray-900);">Stack:</strong> Cylindrical image targets, smoothing/filter, portrait capture, per-SKU pipeline spec. <br><strong style="color:var(--gray-900);">Role:</strong> Strategy + prototyping — the demo + the system that followed.</div>
+        </aside>
+      </div>
+      <nav class="cs-nav"><a href="../natgeo/">← Nat Geo</a><a href="../wendys/">Wendy's →</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="site-footer__inner wrap"><p class="site-footer__copy">&copy; <span id="year"></span> Luke Hurd. Kansas City.</p><ul class="site-footer__links"><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li></ul></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',()=>{const s=b.getAttribute('data-video'),c=b.getAttribute('data-caption')||'',w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;padding:2rem;';w.innerHTML=`<video controls autoplay playsinline style="max-width:min(960px,90vw);max-height:70vh;background:#000;border-radius:8px;"><source src="${s}" type="video/mp4"></video><p style="color:#fff;margin-top:1rem;max-width:60ch;text-align:center;font-size:.9rem;">${c}</p><button style="margin-top:1rem;color:#fff;border:1px solid #fff;padding:.5rem 1rem;border-radius:6px;background:transparent;">Close</button>`;w.addEventListener('click',e=>{if(e.target===w||e.target.tagName==='BUTTON')w.remove()});document.body.appendChild(w)}))</script>
+</body>
+</html>

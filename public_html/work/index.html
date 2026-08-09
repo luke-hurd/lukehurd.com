@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Luke Hurd</title>
+  <meta name="description" content="Work by Luke Hurd — AR, AI, spatial, and product. Blueprints, builds, and the stories behind them.">
+  <meta property="og:site_name" content="Luke Hurd">
+  <meta property="og:title" content="Work — Luke Hurd">
+  <meta property="og:description" content="A blended index of immersive work and shipped products — from walkable smart-glasses galleries to 150M-view AR, and the tools I build on my own.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.lukehurd.com/work/">
+  <meta property="og:image" content="https://www.lukehurd.com/images/card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../images/fusion.jpg" type="image/jpeg">
+  <style>
+    /* ── Work blueprint index (page-local, keeps style.css clean) ── */
+    .bp-hero { padding-bottom: 1.5rem; }
+    .bp-hero p { max-width: 56ch; color: var(--gray-700); }
+    .bp-legend {
+      display:flex; flex-wrap:wrap; gap:0.75rem 1.25rem; align-items:center;
+      font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--gray-500);
+      border-top:1px solid var(--gray-200); border-bottom:1px solid var(--gray-200);
+      padding:0.75rem 0; margin:1.25rem 0 2rem;
+    }
+    .bp-legend span { display:inline-flex; gap:0.4rem; align-items:center; }
+    .bp-legend i { width:10px; height:10px; border:1px solid var(--gray-400); display:inline-block; }
+    .bp-legend i.dot { border-radius:50%; background:var(--pink); border-color:var(--pink); }
+    .bp-legend i.line { height:2px; width:18px; background:var(--gray-400); border:none; }
+    .bp-grid {
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:1.25rem;
+      align-items:stretch;
+    }
+    /* sizes */
+    .bp-card { grid-column: span 6; position:relative; }
+    .bp-card--wide { grid-column: span 8; }
+    .bp-card--tall { grid-column: span 4; }
+    .bp-card--full { grid-column: span 12; }
+    @media (max-width: 900px){
+      .bp-card, .bp-card--wide, .bp-card--tall { grid-column: span 12; }
+    }
+    .bp-card__frame{
+      position:relative; background:var(--white); border:1px solid var(--gray-200); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column; height:100%;
+      transition: border-color .25s var(--ease-out), transform .25s var(--ease-out);
+    }
+    .bp-card__frame:hover{ border-color: var(--gray-900); transform: translateY(-2px); }
+    /* blueprint marks */
+    .bp-card__frame::before, .bp-card__frame::after{
+      content:""; position:absolute; width:10px; height:10px; border-color:var(--gray-300); border-style:solid; pointer-events:none; z-index:2;
+    }
+    .bp-card__frame::before{ top:8px; left:8px; border-width:1px 0 0 1px; }
+    .bp-card__frame::after{ top:8px; right:8px; border-width:1px 1px 0 0; }
+    .bp-card__media{ position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--cream-dark); }
+    .bp-card--tall .bp-card__media{ aspect-ratio: 4/5; }
+    .bp-card__media img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(0.15) contrast(1.05); transition: filter .35s var(--ease-out), transform .6s var(--ease-out); }
+    .bp-card__frame:hover .bp-card__media img{ filter:saturate(1) contrast(1); transform: scale(1.02); }
+    .bp-card__media::after{
+      content:""; position:absolute; inset:0;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 24px 24px; opacity:0.35; pointer-events:none;
+    }
+    .bp-card__code{
+      position:absolute; top:10px; left:14px; z-index:3;
+      font-family:'JetBrains Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
+      background:rgba(255,255,255,0.92); border:1px solid rgba(0,0,0,0.08); padding:0.18rem 0.42rem; border-radius:4px; color:var(--gray-700);
+      backdrop-filter: blur(6px);
+    }
+    .bp-card__year{
+      position:absolute; top:10px; right:14px; z-index:3;
+      font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:var(--gray-500); background:rgba(255,255,255,0.92); border:1px solid rgba(0,0,0,0.06); padding:0.18rem 0.42rem; border-radius:4px;
+    }
+    .bp-card__body{ padding:1rem 1rem 1.05rem; display:flex; flex-direction:column; gap:0.35rem; }
+    .bp-card__meta{ font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-500); }
+    .bp-card__title{ font-family:var(--ff-heading); font-size:1.25rem; line-height:1.15; }
+    .bp-card__desc{ font-size:0.9rem; color:var(--gray-700); line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .bp-card__cta{ margin-top:0.35rem; font-size:0.8125rem; font-weight:600; letter-spacing:0.02em; display:inline-flex; gap:0.35rem; align-items:center; color:var(--gray-900); }
+    .bp-card__cta span{ transition: transform .25s var(--ease-out); }
+    .bp-card__frame:hover .bp-card__cta span{ transform: translateX(4px); color:var(--pink); }
+    .bp-card__tags{ display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.5rem; }
+    .bp-card__tags span{ font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; background:var(--cream); border:1px solid var(--gray-200); padding:0.2rem 0.45rem; border-radius:999px; color:var(--gray-700); }
+    .bp-note{ margin-top:2rem; padding:1rem; border:1px dashed var(--gray-200); border-radius:8px; background:rgba(255,255,255,0.6); font-size:0.9rem; color:var(--gray-700); }
+    .bp-note a{ text-decoration:underline; text-underline-offset:3px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner wrap">
+      <a class="site-logo" href="/">Luke Hurd</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/#software">Software</a></li>
+          <li><a href="/work/" aria-current="page">Work</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#live">Live</a></li>
+          <li><a href="/#press">Press</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="bp-hero">
+      <div class="wrap">
+        <p class="label">Index — 10 projects</p>
+        <h1 style="margin-top:0.35rem;">Work as <span class="serif-italic">blueprints.</span></h1>
+        <p style="margin-top:0.75rem;">Not just what shipped — why it existed, how it was built, what broke, what stuck. A blended index of immersive client work and indie products. Each sheet is a real build with artifacts, not a sizzle.</p>
+        <div class="bp-legend" aria-hidden="true">
+          <span><i class="dot"></i> Shipped</span>
+          <span><i style="border-style:dashed;"></i> Registration</span>
+          <span><i class="line"></i> Grid 24px</span>
+          <span>Scale 1:1 — tap a sheet for the dossier</span>
+        </div>
+
+        <div class="bp-grid">
+
+          <!-- FUTURE 100 — wide hero -->
+          <a class="bp-card bp-card--wide" href="future100/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-W-01 · DAT / Smart Glasses</span><span class="bp-card__year">2025</span>
+              <div class="bp-card__media"><img src="../images/work/future100-1.jpg" alt="Future 100 walkable gallery" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">VML Future 100 · Experience / Technologist</div>
+                <div class="bp-card__title">A walkable gallery that knows what you're looking at</div>
+                <div class="bp-card__desc">Guests wore Meta smart glasses and held a conversation with the art — no signage, no QR. Just you, the work, and a pair of glasses that could actually talk about it.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>Wearables</span><span>DAT</span><span>Spatial</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- TALKTRACK — tall -->
+          <a class="bp-card bp-card--tall" href="talktrack/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-P-01 · Product</span><span class="bp-card__year">2024—</span>
+              <div class="bp-card__media"><img src="../images/work/future100-2.jpg" alt="Talktrack — teleprompter under the lens" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">Independent · Mac + iOS</div>
+                <div class="bp-card__title">Talktrack — look at the lens, not the script</div>
+                <div class="bp-card__desc">A teleprompter that lives under your camera. Free core, one-time Pro. Built because taping notes to the monitor is a crime.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>Product</span><span>Swift</span><span>Shipped</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- COACHELLA — wide -->
+          <a class="bp-card bp-card--wide" href="coachella/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-W-02 · Field / AR</span><span class="bp-card__year">2019—2024</span>
+              <div class="bp-card__media"><img src="../images/work/coachella-featurette-1.jpg" alt="Coachella AR on the field" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">Coachella · AR Artist / Experience</div>
+                <div class="bp-card__title">First AR artist on the field at Coachella</div>
+                <div class="bp-card__desc">Own sign on-site. Built with sculpture artists + musicians to make something that enhanced being there — not a tech demo on top of it.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>AR</span><span>Meta Spark</span><span>Snapchat</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- NAT GEO — full-bleed dossier -->
+          <a class="bp-card bp-card--full" href="natgeo/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-W-03 · Nat Geo · Expedition Dossier</span><span class="bp-card__year">2020—2023</span>
+              <div class="bp-card__media" style="aspect-ratio: 21/8;"><img src="../images/work/natgeo-mars-bts-1.jpg" alt="National Geographic Mars AR" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">National Geographic · AR Creator — Instagram · TikTok · 150M views</div>
+                <div class="bp-card__title">Mars in minutes, Everest in a week, dinosaurs in your living room</div>
+                <div class="bp-card__desc">Multi-year run with Nat Geo: Perseverance imagery into AR minutes after touchdown, Everest at 150M views in 7 days, Earth in 2070, and more.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>Nat Geo</span><span>NASA</span><span>AR</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- SLEEPFUZZ — tall -->
+          <a class="bp-card bp-card--tall" href="sleepfuzz/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-P-02 · Product</span><span class="bp-card__year">2024—</span>
+              <div class="bp-card__media"><img src="../images/work/natgeo-everest-1.jpg" alt="Sleepfuzz pedalboard" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">Independent · iOS</div>
+                <div class="bp-card__title">Sleepfuzz — ambient noise as a pedalboard</div>
+                <div class="bp-card__desc">Each pedal is a sound — rain, static, hum, wind. Stomp, twist, stack. No account, no ads, no tracking. Open it and fall asleep.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>Product</span><span>Audio</span><span>Free</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- COKE × MARVEL — wide -->
+          <a class="bp-card bp-card--wide" href="coke-marvel/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-W-04 · AR · Cylindrical Tracking</span><span class="bp-card__year">2023</span>
+              <div class="bp-card__media"><img src="../images/work/coke-marvel-1.jpg" alt="Coca-Cola × Marvel AR" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">Coca-Cola × Marvel · Strategist / Prototyper</div>
+                <div class="bp-card__title">The scrappy can-track demo that greenlit the whole thing</div>
+                <div class="bp-card__desc">Dozens of cans, heroes vs villains in AR. The portrait proof-of-concept that AR could stick to a cylinder is what moved it from deck to production.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>AR</span><span>Prototype</span><span>CPG</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- WENDYVERSE -->
+          <a class="bp-card" href="wendys/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-W-05 · Horizon Worlds</span><span class="bp-card__year">2022</span>
+              <div class="bp-card__media"><img src="../images/work/wendys-1.jpg" alt="Wendyverse" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">Wendy's · Horizon Worlds — First brand activation</div>
+                <div class="bp-card__title">Built with the community, not around it</div>
+                <div class="bp-card__desc">Three worlds, two community creators, one rule: people should want to hang out there. Branded space that wasn't just a logo.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>VR</span><span>Community</span><span>Meta</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- VIRGIN VOYAGES -->
+          <a class="bp-card" href="virgin-voyages/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-W-06 · AR Ad</span><span class="bp-card__year">2022</span>
+              <div class="bp-card__media"><img src="../images/work/virgin-voyages-1.jpg" alt="Virgin Voyages AR fortune teller" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">Virgin Voyages · Creative Strategy / XD</div>
+                <div class="bp-card__title">Sea-themed AR fortune teller</div>
+                <div class="bp-card__desc">Mermaids, starfish, compasses — first-of-its-kind AR ad on Meta, built with two AR creators for a campaign that actually felt like the sea.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>AR</span><span>Ads</span><span>Meta</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- CHARLIE PARKER -->
+          <a class="bp-card" href="charlie-parker/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-W-07 · Snapchat World Marker</span><span class="bp-card__year">2019</span>
+              <div class="bp-card__media"><img src="../images/work/charlie-parker-1.jpg" alt="Charlie Parker memorial AR" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">Kansas City · Snapchat — World Markers launch</div>
+                <div class="bp-card__title">Charlie Parker at 18 feet tall, in AR</div>
+                <div class="bp-card__desc">Birthplace of jazz, hometown memorial. Anchored a Snapchat World Marker the week the feature shipped — a love letter to KC.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>Snapchat</span><span>World Marker</span><span>KC</span></div>
+              </div>
+            </div>
+          </a>
+
+          <!-- HILL VALLEY -->
+          <a class="bp-card" href="hill-valley/">
+            <div class="bp-card__frame">
+              <span class="bp-card__code">LH-W-08 · Horizon Worlds · Prototype</span><span class="bp-card__year">2021</span>
+              <div class="bp-card__media"><img src="../images/work/hill-valley-1.jpg" alt="Hill Valley in Horizon Worlds" loading="lazy"></div>
+              <div class="bp-card__body">
+                <div class="bp-card__meta">Independent · Horizon Worlds — one of the first worlds</div>
+                <div class="bp-card__title">Hill Valley, California — to learn the tools</div>
+                <div class="bp-card__desc">DeLorean wheels for animations, glow foils for shaders, Courthouse Square to stress-test. Platform's gone — this is the only record.</div>
+                <div class="bp-card__cta">Open dossier <span>→</span></div>
+                <div class="bp-card__tags"><span>VR</span><span>Prototype</span><span>BTTF</span></div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <div class="bp-note">
+          New in 2025? I'm keeping a running backlog — if it's not here yet, it will be soon. Products keep their own pages at <a href="/talktrack/">/talktrack</a> and <a href="/sleepfuzz/">/sleepfuzz</a> but also live in this index. Video artifacts stream from CDN / live webroot — <a href="/">back to home</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner wrap">
+      <p class="site-footer__copy">&copy; <span id="year"></span> Luke Hurd. Kansas City.</p>
+      <ul class="site-footer__links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="https://www.linkedin.com/in/lukehurd/" target="_blank" rel="noopener noreferrer">LinkedIn →</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

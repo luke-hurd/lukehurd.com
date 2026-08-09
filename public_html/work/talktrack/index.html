@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talktrack — Look at the Lens — Work — Luke Hurd</title>
+  <meta name="description" content="Talktrack: a teleprompter that lives under your camera so you can look at the lens while you read. Why it exists, how it tracks the camera, pricing, and what shipping solo taught me.">
+  <meta property="og:title" content="Talktrack — Look at the Lens">
+  <meta property="og:description" content="Floating window under any camera. Free core, one-time Pro. Built because taping notes to the monitor is a crime.">
+  <meta property="og:image" content="https://www.lukehurd.com/images/work/future100-2.jpg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../../images/fusion.jpg" type="image/jpeg">
+  <style>
+    .cs-hero{padding-bottom:2rem;border-bottom:1px solid var(--gray-200)}
+    .cs-hero__eyebrow{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)}
+    .cs-hero__eyebrow i{width:8px;height:8px;background:var(--pink);border-radius:50%;display:inline-block}
+    .cs-hero h1{margin-top:.6rem;max-width:16ch}.cs-hero__lede{margin-top:.85rem;max-width:60ch;color:var(--gray-700);font-size:1.05rem;line-height:1.6}
+    .cs-hero__meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--gray-200)}
+    .cs-hero__meta dt{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:.2rem}
+    .cs-hero__meta dd{font-size:.9rem;color:var(--gray-900)}@media(max-width:700px){.cs-hero__meta{grid-template-columns:1fr 1fr}}
+    .cs-body{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;margin-top:2rem}@media(max-width:900px){.cs-body{grid-template-columns:1fr}}
+    .cs-prose h2{font-size:1.55rem;margin:2rem 0 .6rem}.cs-prose h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+    .cs-prose p{color:var(--gray-700);line-height:1.75;margin-bottom:.9rem}.cs-prose ul{margin:.5rem 0 1rem 1.2rem;color:var(--gray-700);line-height:1.7}.cs-prose li{margin-bottom:.35rem}
+    .cs-callout{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;padding:1rem 1.1rem;margin:1rem 0}
+    .cs-callout__label{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:.35rem}
+    .cs-sidebar{position:sticky;top:5.5rem;align-self:start;display:flex;flex-direction:column;gap:1rem}
+    .cs-card{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;overflow:hidden}
+    .cs-card__head{padding:.85rem 1rem .75rem;border-bottom:1px solid var(--gray-100);display:flex;justify-content:space-between;align-items:center}
+    .cs-card__head span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)}
+    .cs-card__body{padding:1rem}.artifact{display:grid;gap:.5rem}.artifact__media{position:relative;background:var(--cream-dark);border-radius:8px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--gray-200)}
+    .artifact__media img,.artifact__media video{width:100%;height:100%;object-fit:cover;display:block}.artifact__cap{font-size:.82rem;color:var(--gray-500)}.artifact__cap strong{color:var(--gray-900);font-weight:600}
+    .tech{display:flex;flex-wrap:wrap;gap:.35rem}.tech span{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:var(--cream);border:1px solid var(--gray-200);padding:.3rem .55rem;border-radius:999px}
+    .cs-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--gray-200)}.cs-nav a{font-size:.9rem;text-decoration:none;display:inline-flex;gap:.35rem;align-items:center}.cs-nav a:hover{color:var(--pink)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="site-header__inner wrap"><a class="site-logo" href="/">Luke Hurd</a><nav class="site-nav" aria-label="Primary"><ul><li><a href="/#software">Software</a></li><li><a href="/work/" aria-current="page">Work</a></li><li><a href="/#about">About</a></li><li><a href="/#live">Live</a></li><li><a href="/#press">Press</a></li></ul></nav></div></header>
+  <main id="main">
+    <article class="wrap" style="padding-top:2rem;">
+      <p style="font-size:.82rem;margin-bottom:1rem;"><a href="../">← All work</a> <span style="color:var(--gray-400)">/</span> Talktrack</p>
+      <header class="cs-hero">
+        <div class="cs-hero__eyebrow"><span><i></i> Independent · Product</span><span>2024—</span><span>LH-P-01 · Mac + iOS</span></div>
+        <h1>Talktrack — look at the <span class="serif-italic">lens</span>, not the script</h1>
+        <p class="cs-hero__lede">A floating teleprompter that parks itself directly under your webcam. Your script scrolls right where your eyes need to be — so you read and make eye contact at the same time. Nobody can tell.</p>
+        <dl class="cs-hero__meta"><div><dt>Type</dt><dd>Mac + iPhone/iPad · Shipped</dd></div><div><dt>Role</dt><dd>Solo — design, Swift, Store, support</dd></div><div><dt>Platform</dt><dd>macOS, iOS · SwiftUI / AVFoundation</dd></div><div><dt>Model</dt><dd>Free core · $5.99 one-time Pro</dd></div></dl>
+      </header>
+      <div class="cs-body">
+        <div class="cs-prose">
+          <h2>Why this existed</h2>
+          <p>Every creator has the same hack: tape notes next to the camera and fake eye contact, or read off-screen and look shifty. Prompter hardware exists, but it's bulky, expensive, and ties you to a desk. I wanted the software version — a window that knows where your camera is and lives exactly underneath it, even when you move the camera or switch lenses.</p>
+          <p>If you're doing a YouTube cold open, a Reels-to-camera, or a work presentation over Zoom, the difference between "reading" and "talking to someone" is about 12 pixels.</p>
+          <h2>What shipped</h2>
+          <p>Two apps, same idea:</p>
+          <ul>
+            <li><strong>Mac:</strong> floating window that anchors below any active camera (FaceTime HD, Continuity Camera, external). Speed, font size, opacity, mirror controls. Stays on top, respects Spaces and full-screen.</li>
+            <li><strong>iOS:</strong> camera preview with script overlay so you can read while recording selfie video — no memorizing, no jump cuts.</li>
+          </ul>
+          <div class="cs-callout"><div class="cs-callout__label">The core interaction</div><p style="margin:0;">Script scrolls under the lens. You glance down maybe 5% vs. 40% with a side window. At 1080p that reads as direct gaze. The window is borderless and clicks through when you're not editing.</p></div>
+          <h2>How it was made</h2>
+          <p>Mac version is SwiftUI + window-level tricks: finding the right <code>NSScreen</code> and camera device, then computing the lens position from camera metadata. The hard part wasn't rendering text — it was anchoring reliably when users have weird multi-monitor setups or use their iPhone as a Continuity Camera.</p>
+          <p>Scroll engine is time-based, not frame-based, so speed stays consistent on ProMotion vs. 60Hz. Added a remote control (iPhone as scroll controller via Bonjour) and learned that discovery UX matters more than latency stats — people just want "see my phone, tap to pair."</p>
+          <h3>What broke / what I learned</h3>
+          <ul>
+            <li><strong>Permissions hell:</strong> camera + screen recording entitlements scare users. Moved to soft-ask flows with a "why we need this" interstitial; conversion up.</li>
+            <li><strong>Store review:</strong> App Store reviewers flag floating windows as "confusing." Added an onboarding that explicitly shows anchoring.</li>
+            <li><strong>Pricing:</strong> subscription would have made more money short-term; one-time Pro matches how I want to treat tools — pay once, keep it. Lower churn, more love letters.</li>
+          </ul>
+          <h2>Stack + distribution</h2>
+          <p>SwiftUI, AVFoundation, Keychain for Pro unlock verification via Keygen licensing, Stripe for Mac direct downloads. iOS ships via App Store, Mac via direct download + notarized DMG.</p>
+          <p>Support lives on each product page — not in Work — but the dossier here is the "how it was built" complement.</p>
+        </div>
+        <aside class="cs-sidebar">
+          <div class="cs-card"><div class="cs-card__head"><span>At a glance</span><span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;">LH-P-01</span></div><div class="cs-card__body"><p style="font-size:.9rem;color:var(--gray-700);line-height:1.6;margin-bottom:.75rem;">Solo-shipped teleprompter. No mandatory account, no subscription. Lives under the lens.</p><div class="tech"><span>SwiftUI</span><span>AVFoundation</span><span>Keygen</span><span>Stripe</span></div><div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;"><a class="btn btn--primary" href="/talktrack/">Product page →</a><a class="btn btn--outline" href="https://apps.apple.com/us/app/talktrack-teleprompter/id6762023899" target="_blank" rel="noopener">App Store</a></div></div></div>
+          <div class="cs-card"><div class="cs-card__head"><span>Artifacts</span><span>tap to play</span></div><div class="cs-card__body" style="display:grid;gap:.85rem;">
+            <div class="artifact"><div class="artifact__media"><video autoplay muted loop playsinline><source src="/videos/talktrack-mac-hero.mp4" type="video/mp4"></video><button style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.12);border:none;cursor:pointer;" data-video="/videos/talktrack-mac-hero.mp4" data-caption="Talktrack Mac — floating window under the camera"><span style="background:#fff;border-radius:999px;padding:.45rem .65rem;font-weight:700;font-size:.8rem;">▶ Play</span></button></div><div class="artifact__cap"><strong>Mac hero</strong> · anchoring in action</div></div>
+            <div class="artifact"><div class="artifact__media"><video autoplay muted loop playsinline><source src="/videos/talktrack-use.mp4" type="video/mp4"></video><button style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.12);border:none;cursor:pointer;" data-video="/videos/talktrack-use.mp4" data-caption="Talktrack iOS — script over camera preview"><span style="background:#fff;border-radius:999px;padding:.45rem .65rem;font-weight:700;font-size:.8rem;">▶ Play</span></button></div><div class="artifact__cap"><strong>iOS</strong> · record while reading</div></div>
+          </div></div>
+          <div class="cs-card" style="padding:1rem;font-size:.82rem;color:var(--gray-500);"><strong style="color:var(--gray-900);">Next:</strong> indie product companion is <a href="../sleepfuzz/">Sleepfuzz</a> — a pedalboard for sleep.</div>
+        </aside>
+      </div>
+      <nav class="cs-nav"><a href="../">← Back to index</a><a href="../sleepfuzz/">Sleepfuzz →</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="site-footer__inner wrap"><p class="site-footer__copy">&copy; <span id="year"></span> Luke Hurd. Kansas City.</p><ul class="site-footer__links"><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li></ul></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',()=>{const s=b.getAttribute('data-video'),c=b.getAttribute('data-caption')||'',w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;padding:2rem;';w.innerHTML=`<video controls autoplay playsinline style="max-width:min(960px,90vw);max-height:70vh;background:#000;border-radius:8px;"><source src="${s}" type="video/mp4"></video><p style="color:#fff;margin-top:1rem;max-width:60ch;text-align:center;font-size:.9rem;">${c}</p><button style="margin-top:1rem;color:#fff;border:1px solid #fff;padding:.5rem 1rem;border-radius:6px;background:transparent;">Close</button>`;w.addEventListener('click',e=>{if(e.target===w||e.target.tagName==='BUTTON')w.remove()});document.body.appendChild(w)}))</script>
+</body>
+</html>

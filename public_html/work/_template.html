@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} — Work — Luke Hurd</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta property="og:site_name" content="Luke Hurd">
+  <meta property="og:title" content="{{TITLE}} — Luke Hurd">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.lukehurd.com/work/{{SLUG}}/">
+  <meta property="og:image" content="https://www.lukehurd.com/images/work/{{POSTER}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" href="../../images/fusion.jpg" type="image/jpeg">
+  <style>
+    .cs-hero { padding-bottom: 2rem; border-bottom:1px solid var(--gray-200); }
+    .cs-hero__eyebrow{ display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-500); }
+    .cs-hero__eyebrow span{ display:inline-flex; gap:0.4rem; align-items:center; }
+    .cs-hero__eyebrow i{ width:8px;height:8px;background:var(--pink);border-radius:50%;display:inline-block; }
+    .cs-hero h1{ margin-top:0.6rem; max-width:16ch; }
+    .cs-hero__lede{ margin-top:0.85rem; max-width:60ch; color:var(--gray-700); font-size:1.05rem; line-height:1.6; }
+    .cs-hero__meta{ display:grid; grid-template-columns: repeat(4,1fr); gap:1rem; margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--gray-200); }
+    .cs-hero__meta dt{ font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-500); margin-bottom:0.2rem; }
+    .cs-hero__meta dd{ font-size:0.9rem; color:var(--gray-900); }
+    @media (max-width: 700px){ .cs-hero__meta{ grid-template-columns:1fr 1fr; } }
+    .cs-body{ display:grid; grid-template-columns: 1.15fr 0.85fr; gap:2rem; margin-top:2rem; }
+    @media (max-width: 900px){ .cs-body{ grid-template-columns:1fr; } }
+    .cs-prose h2{ font-size:1.55rem; margin:2rem 0 0.6rem; }
+    .cs-prose h3{ font-size:1.05rem; margin:1.4rem 0 0.4rem; color:var(--gray-900); }
+    .cs-prose p{ color:var(--gray-700); line-height:1.75; margin-bottom:0.9rem; }
+    .cs-prose ul{ margin:0.5rem 0 1rem 1.2rem; color:var(--gray-700); line-height:1.7; }
+    .cs-prose li{ margin-bottom:0.35rem; }
+    .cs-prose blockquote{ border-left:3px solid var(--pink); padding-left:1rem; margin:1.2rem 0; color:var(--gray-700); font-style:italic; }
+    .cs-callout{ background:var(--white); border:1px solid var(--gray-200); border-radius:12px; padding:1rem 1.1rem; margin:1rem 0; }
+    .cs-callout__label{ font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-500); margin-bottom:0.35rem; }
+    .cs-sidebar{ position:sticky; top:5.5rem; align-self:start; display:flex; flex-direction:column; gap:1rem; }
+    .cs-card{ background:var(--white); border:1px solid var(--gray-200); border-radius:12px; overflow:hidden; }
+    .cs-card__head{ padding:0.85rem 1rem 0.75rem; border-bottom:1px solid var(--gray-100); display:flex; justify-content:space-between; align-items:center; }
+    .cs-card__head span{ font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-500); }
+    .cs-card__body{ padding:1rem; }
+    .artifact{ display:grid; gap:0.5rem; }
+    .artifact__media{ position:relative; background:var(--cream-dark); border-radius:8px; overflow:hidden; aspect-ratio:16/9; border:1px solid var(--gray-200); }
+    .artifact__media img, .artifact__media video{ width:100%; height:100%; object-fit:cover; display:block; }
+    .artifact__cap{ font-size:0.82rem; color:var(--gray-500); }
+    .artifact__cap strong{ color:var(--gray-900); font-weight:600; }
+    .tech{ display:flex; flex-wrap:wrap; gap:0.35rem; }
+    .tech span{ font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; background:var(--cream); border:1px solid var(--gray-200); padding:0.3rem 0.55rem; border-radius:999px; }
+    .cs-nav{ display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; padding-top:1.25rem; border-top:1px solid var(--gray-200); }
+    .cs-nav a{ font-size:0.9rem; text-decoration:none; display:inline-flex; gap:0.35rem; align-items:center; }
+    .cs-nav a:hover{ color:var(--pink); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner wrap">
+      <a class="site-logo" href="/">Luke Hurd</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/#software">Software</a></li>
+          <li><a href="/work/" aria-current="page">Work</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#live">Live</a></li>
+          <li><a href="/#press">Press</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="wrap" style="padding-top:2rem;">
+      <p style="font-size:0.82rem; margin-bottom:1rem;"><a href="../">← All work</a> <span style="color:var(--gray-400);">/</span> {{BREADCRUMB}}</p>
+      <header class="cs-hero">
+        <div class="cs-hero__eyebrow"><span><i></i> {{EYEBROW}}</span><span>{{YEAR}}</span><span>{{CODE}}</span></div>
+        <h1>{{TITLE}}</h1>
+        <p class="cs-hero__lede">{{LEDE}}</p>
+        <dl class="cs-hero__meta">
+          <div><dt>Client / Context</dt><dd>{{CLIENT}}</dd></div>
+          <div><dt>Role</dt><dd>{{ROLE}}</dd></div>
+          <div><dt>Platform</dt><dd>{{PLATFORM}}</dd></div>
+          <div><dt>Outcome</dt><dd>{{OUTCOME_SHORT}}</dd></div>
+        </dl>
+      </header>
+      <div class="cs-body">
+        <div class="cs-prose">
+          <!-- sections injected by page -->
+          {{BODY}}
+        </div>
+        <aside class="cs-sidebar">
+          <div class="cs-card">
+            <div class="cs-card__head"><span>At a glance</span><span style="font-family:'JetBrains Mono',monospace; font-size:0.68rem;">{{CODE}}</span></div>
+            <div class="cs-card__body">
+              <p style="font-size:0.9rem; color:var(--gray-700); line-height:1.6; margin-bottom:0.75rem;">{{SIDEBAR_SUMMARY}}</p>
+              <div class="tech">{{TECH_TAGS}}</div>
+              <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.5rem;">{{LINKS}}</div>
+            </div>
+          </div>
+          <div class="cs-card">
+            <div class="cs-card__head"><span>Artifacts</span><span>→ lightbox</span></div>
+            <div class="cs-card__body" style="display:grid; gap:0.85rem;">
+              {{ARTIFACTS}}
+            </div>
+          </div>
+          <div class="cs-card" style="padding:1rem; font-size:0.82rem; color:var(--gray-500);">
+            <strong style="color:var(--gray-900);">Next up:</strong> keep the homepage as a teaser — full index lives at <a href="../">/work/</a>. Each page deep-links via <code style="font-family:'JetBrains Mono',monospace;">/work/{{SLUG}}/</code>.
+          </div>
+        </aside>
+      </div>
+      <nav class="cs-nav" aria-label="Project navigation">
+        <a href="../">← Back to index</a>
+        <a href="../{{NEXT_SLUG}}/">{{NEXT_LABEL}} →</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner wrap">
+      <p class="site-footer__copy">&copy; <span id="year"></span> Luke Hurd. Kansas City.</p>
+      <ul class="site-footer__links"><li><a href="/">Home</a></li><li><a href="/work/">Work</a></li></ul>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script>
+    // small lightbox for case videos — reuses wlb pattern but inline
+    document.querySelectorAll('[data-video]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const src = btn.getAttribute('data-video');
+        const cap = btn.getAttribute('data-caption')||'';
+        const w = document.createElement('div');
+        w.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.86);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;padding:2rem;';
+        w.innerHTML=`<video controls autoplay playsinline style="max-width:min(960px,90vw);max-height:70vh;background:#000;border-radius:8px;"><source src="${src}" type="video/mp4"></video><p style="color:#fff;margin-top:1rem;max-width:60ch;text-align:center;font-size:0.9rem;">${cap}</p><button style="margin-top:1rem;color:#fff;border:1px solid #fff;padding:0.5rem 1rem;border-radius:6px;background:transparent;">Close</button>`;
+        w.addEventListener('click', e=>{ if(e.target===w||e.target.tagName==='BUTTON') w.remove(); });
+        document.body.appendChild(w);
+      });
+    });
+  </script>
+</body>
+</html>
