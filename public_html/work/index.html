@@ -18,51 +18,80 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="../images/fusion.jpg" type="image/jpeg">
   <style>
-    .bp-hero{padding-bottom:1rem}
-    .bp-hero p{max-width:56ch;color:var(--gray-700)}
-    /* uniform index */
-    .bp-index{display:grid;grid-template-columns:168px 1fr;gap:2rem;align-items:start;margin-top:1.5rem}
+    /* blueprint sheet — the page IS the drawing */
+    body{background:#0f355e;color:#e8eef2}
+    .site-header{background:rgba(15,53,94,.92);border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+    .site-header .site-logo{color:#fff}.site-nav a{color:rgba(255,255,255,.82)}.site-nav a[aria-current="page"]{color:#fff;text-decoration:underline;text-underline-offset:4px}
+    .site-footer{background:#0d2e52;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6)}.site-footer a{color:#fff}
+    /* drafting border + grid */
+    .bp-sheet{position:relative;margin:0 auto;max-width:1240px;padding:1.25rem}
+    .bp-sheet__inner{position:relative;border:1.5px solid rgba(255,255,255,.9);padding:1.25rem 1.25rem 1rem;background:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+      #0f355e;
+      background-size:120px 120px,120px 120px,24px 24px,24px 24px,auto}
+    /* corner registration marks */
+    .bp-sheet__inner::before,.bp-sheet__inner::after{content:"";position:absolute;width:18px;height:18px;border-color:rgba(255,255,255,.9);border-style:solid;pointer-events:none}
+    .bp-sheet__inner::before{top:-1px;left:-1px;border-width:1.5px 0 0 1.5px}
+    .bp-sheet__inner::after{top:-1px;right:-1px;border-width:1.5px 1.5px 0 0}
+    .bp-sheet__foot{position:relative;display:flex;justify-content:space-between;gap:1rem;align-items:flex-end;margin-top:.85rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.18);font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+    .bp-titleblock{display:grid;grid-template-columns:1.2fr .9fr .7fr .6fr;gap:0;border:1px solid rgba(255,255,255,.22);margin-bottom:1.25rem;background:rgba(255,255,255,.04)}
+    .bp-titleblock>div{padding:.55rem .7rem;border-right:1px solid rgba(255,255,255,.14)}
+    .bp-titleblock>div:last-child{border-right:none}
+    .bp-titleblock dt{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.2rem}
+    .bp-titleblock dd{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#fff;letter-spacing:.02em}
+    .bp-titleblock dd.big{font-family:var(--ff-heading);font-size:1.05rem;letter-spacing:-.01em}
+    @media(max-width:760px){.bp-titleblock{grid-template-columns:1fr 1fr}.bp-sheet{padding:.75rem}.bp-sheet__inner{padding:.85rem}}
+    /* hero inside sheet — not a marketing hero, a drawing header */
+    .bp-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:1rem}
+    .bp-head h1{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:clamp(1.15rem,2.2vw,1.6rem);letter-spacing:.12em;text-transform:uppercase;color:#fff;line-height:1.1}
+    .bp-head h1 i{font-family:var(--ff-heading);font-style:italic;letter-spacing:-.01em;text-transform:none;color:#fff}
+    .bp-head__meta{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:rgba(255,255,255,.7);text-align:right;line-height:1.6}
+    .bp-rule{height:1px;background:rgba(255,255,255,.22);margin:.85rem 0 1rem}
+    .bp-lede{max-width:62ch;color:rgba(255,255,255,.82);font-size:.95rem;line-height:1.6}
+    /* index layout — uniform grid inside the sheet */
+    .bp-index{display:grid;grid-template-columns:148px 1fr;gap:1.5rem;align-items:start;margin-top:1.25rem}
     @media(max-width:860px){.bp-index{grid-template-columns:1fr}}
-    /* year rail — desktop only */
-    .bp-rail{position:sticky;top:6rem;align-self:start;border-left:1px solid var(--gray-200);padding-left:1rem}
-    .bp-rail__label{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:.75rem}
-    .bp-rail__ticks{display:grid;gap:.35rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gray-400)}
-    .bp-rail__ticks span{position:relative;padding-left:.9rem}
-    .bp-rail__ticks span::before{content:"";position:absolute;left:0;top:.55rem;width:6px;height:1px;background:var(--gray-300)}
-    .bp-rail__ticks span.is-curated{color:var(--gray-900);font-weight:700}
-    .bp-rail__ticks span.is-curated::before{background:var(--pink);width:10px}
+    .bp-rail{position:sticky;top:6rem;align-self:start;border-left:1px solid rgba(255,255,255,.18);padding-left:.9rem}
+    .bp-rail__label{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.6rem}
+    .bp-rail__ticks{display:grid;gap:.32rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,.55)}
+    .bp-rail__ticks span{position:relative;padding-left:.85rem}
+    .bp-rail__ticks span::before{content:"";position:absolute;left:0;top:.55rem;width:6px;height:1px;background:rgba(255,255,255,.35)}
+    .bp-rail__ticks span.is-curated{color:#fff;font-weight:700}.bp-rail__ticks span.is-curated::before{background:var(--pink);width:10px}
     @media(max-width:860px){.bp-rail{display:none}}
-    /* sections */
-    .bp-section + .bp-section{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--gray-200)}
-    .bp-section__head{display:flex;align-items:baseline;gap:.75rem;margin-bottom:1rem}
-    .bp-section__head h2{font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);font-family:var(--ff-body);font-weight:600}
-    .bp-section__head span{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gray-400)}
-    /* uniform grid — 3 col, one size */
-    .bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .bp-section + .bp-section{margin-top:1.6rem;padding-top:1.6rem;border-top:1px dashed rgba(255,255,255,.18)}
+    .bp-section__head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.9rem}
+    .bp-section__head h2{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-weight:600}
+    .bp-section__head span{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:rgba(255,255,255,.55)}
+    /* uniform drafting cards — white sheets on blueprint */
+    .bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
     @media(max-width:980px){.bp-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:600px){.bp-grid{grid-template-columns:1fr}}
     .bp-card{position:relative}
-    .bp-card__frame{position:relative;background:var(--white);border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:100%;transition:border-color .2s var(--ease-out),transform .2s var(--ease-out)}
-    .bp-card__frame:hover{border-color:var(--gray-900);transform:translateY(-2px)}
-    .bp-card__frame::before,.bp-card__frame::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--gray-300);border-style:solid;pointer-events:none;z-index:2}
-    .bp-card__frame::before{top:8px;left:8px;border-width:1px 0 0 1px}
-    .bp-card__frame::after{top:8px;right:8px;border-width:1px 1px 0 0}
-    .bp-card__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--cream-dark)}
-    .bp-card__media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.12) contrast(1.04);transition:filter .35s var(--ease-out),transform .6s var(--ease-out)}
-    .bp-card__frame:hover .bp-card__media img{filter:saturate(1) contrast(1);transform:scale(1.02)}
-    .bp-card__media::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.06)1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.06)1px,transparent 1px);background-size:24px 24px;opacity:.28;pointer-events:none}
-    .bp-card__code{position:absolute;top:10px;left:12px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.07);padding:.16rem .38rem;border-radius:4px;color:var(--gray-700)}
-    .bp-card__year{position:absolute;top:10px;right:12px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--gray-500);background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.06);padding:.16rem .38rem;border-radius:4px}
-    /* product badge */
-    .bp-badge{position:absolute;left:12px;bottom:10px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;background:var(--pink);color:#fff;padding:.18rem .42rem;border-radius:999px}
-    .bp-card__body{padding:.95rem 1rem 1rem;display:flex;flex-direction:column;gap:.32rem;flex:1}
-    .bp-card__meta{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .bp-card__title{font-family:var(--ff-heading);font-size:1.12rem;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.36rem}
-    .bp-card__desc{font-size:.86rem;color:var(--gray-700);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6rem}
-    .bp-card__tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}
-    .bp-card__tags span{font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;background:var(--cream);border:1px solid var(--gray-200);padding:.16rem .4rem;border-radius:999px;color:var(--gray-700)}
-    .bp-note{margin-top:2rem;padding:1rem;border:1px dashed var(--gray-200);border-radius:8px;background:rgba(255,255,255,.6);font-size:.9rem;color:var(--gray-700)}
-    .bp-note a{text-decoration:underline;text-underline-offset:3px}
+    .bp-card__frame{position:relative;background:#fcfdfd;border:1px solid #0f355e;outline:1px solid rgba(255,255,255,.35);outline-offset:2px;border-radius:2px;overflow:hidden;display:flex;flex-direction:column;height:100%;transition:transform .18s var(--ease-out), box-shadow .18s var(--ease-out)}
+    .bp-card__frame:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+    /* drafting corners on each sheet */
+    .bp-card__frame::before,.bp-card__frame::after{content:"";position:absolute;width:8px;height:8px;border-color:#0f355e;border-style:solid;pointer-events:none;z-index:2;opacity:.9}
+    .bp-card__frame::before{top:6px;left:6px;border-width:1px 0 0 1px}
+    .bp-card__frame::after{top:6px;right:6px;border-width:1px 1px 0 0}
+    /* centerline + dimension ticks */
+    .bp-card__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#eef3f7}
+    .bp-card__media::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent calc(50% - .5px), rgba(15,53,94,.08) calc(50% - .5px), rgba(15,53,94,.08) calc(50% + .5px), transparent calc(50% + .5px)),linear-gradient(to bottom,transparent calc(50% - .5px), rgba(15,53,94,.08) calc(50% - .5px), rgba(15,53,94,.08) calc(50% + .5px), transparent calc(50% + .5px));pointer-events:none;z-index:1}
+    .bp-card__media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.08) contrast(1.02);transition:filter .35s var(--ease-out),transform .6s var(--ease-out)}
+    .bp-card__frame:hover .bp-card__media img{filter:saturate(1) contrast(1);transform:scale(1.015)}
+    .bp-card__code{position:absolute;top:8px;left:8px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;background:#0f355e;color:#fff;padding:.14rem .34rem;border-radius:2px}
+    .bp-card__year{position:absolute;top:8px;right:8px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#0f355e;background:rgba(255,255,255,.96);border:1px solid rgba(15,53,94,.12);padding:.14rem .34rem;border-radius:2px}
+    .bp-badge{position:absolute;left:8px;bottom:8px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;background:var(--pink);color:#fff;padding:.16rem .38rem;border-radius:999px}
+    .bp-card__body{padding:.85rem .9rem .9rem;display:flex;flex-direction:column;gap:.3rem;flex:1;background:#fff}
+    .bp-card__meta{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bp-card__title{font-family:var(--ff-heading);font-size:1.05rem;line-height:1.18;color:var(--gray-900);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.24rem}
+    .bp-card__desc{font-size:.82rem;color:var(--gray-700);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.46rem}
+    .bp-card__tags{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.3rem}
+    .bp-card__tags span{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;background:#eef3f7;border:1px solid #d6e1eb;padding:.14rem .36rem;border-radius:999px;color:#2a4a6a}
+    .bp-note{margin-top:1.5rem;padding:.85rem 1rem;border:1px dashed rgba(255,255,255,.28);border-radius:6px;background:rgba(255,255,255,.06);font-family:'JetBrains Mono',monospace;font-size:.74rem;color:rgba(255,255,255,.75)}
+    .bp-note a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   </style>
 </head>
 <body>
@@ -82,11 +111,22 @@
     </div>
   </header>
   <main id="main">
-    <section class="bp-hero">
-      <div class="wrap">
-        <p class="label">Index — 10 projects</p>
-        <h1 style="margin-top:.35rem;">Work as <span class="serif-italic">blueprints.</span></h1>
-        <p style="margin-top:.75rem;">Curated picks up top, then everything in chrono order — one system that scales when the next 8–9 land. Products wear a badge but live in the same grid.</p>
+    <div class="bp-sheet">
+      <div class="bp-sheet__inner">
+        <!-- title block — engineering header, not marketing copy -->
+        <dl class="bp-titleblock">
+          <div><dt>Project</dt><dd class="big">lukehurd.com — Work Index</dd></div>
+          <div><dt>Sheet</dt><dd>10 projects · curated then chrono</dd></div>
+          <div><dt>Scale</dt><dd>1:1 · 16:10 uniform</dd></div>
+          <div><dt>Drawn</dt><dd>L. Hurd · 2025</dd></div>
+        </dl>
+
+        <div class="bp-head">
+          <h1>WORK INDEX <i>— as drawn</i></h1>
+          <div class="bp-head__meta">REF LH-W / LH-P<br>REV 2025.08 · 10 sheets<br>GRID 24 / 120</div>
+        </div>
+        <div class="bp-rule" aria-hidden="true"></div>
+        <p class="bp-lede">Not a reel — a drawing set. Each sheet is a build with a dossier: why it existed, how it was made, what broke. Products wear the badge but live on the same table.</p>
 
         <div class="bp-index">
           <aside class="bp-rail" aria-hidden="true">
@@ -97,7 +137,7 @@
               <span>2024 · Talktrack</span>
               <span>2020–23 · Nat Geo</span>
               <span>2019–24 · Coachella</span>
-              <span style="margin-top:.5rem;color:var(--gray-500)">Chrono ↓</span>
+              <span style="margin-top:.4rem;color:rgba(255,255,255,.55)">Chrono ↓</span>
               <span>2024 · Sleepfuzz</span>
               <span>2023 · Coke × Marvel</span>
               <span>2022 · Wendyverse</span>
@@ -108,7 +148,6 @@
           </aside>
 
           <div>
-            <!-- CURATED -->
             <div class="bp-section">
               <div class="bp-section__head"><h2>Curated</h2><span>4 picks — varied & wildly cool</span></div>
               <div class="bp-grid">
@@ -119,7 +158,7 @@
                     <div class="bp-card__body">
                       <div class="bp-card__meta">VML Future 100 · Wearables</div>
                       <div class="bp-card__title">A walkable gallery that knows what you're looking at</div>
-                      <div class="bp-card__desc">Meta smart glasses + DAT. No signage, no QR — just talk to the art and it talks back.</div>
+                      <div class="bp-card__desc">Meta smart glasses + DAT. No signage, no QR — just talk to the art.</div>
                       <div class="bp-card__tags"><span>Wearables</span><span>DAT</span></div>
                     </div>
                   </div>
@@ -143,7 +182,7 @@
                     <div class="bp-card__body">
                       <div class="bp-card__meta">Coachella · Field AR</div>
                       <div class="bp-card__title">First AR artist on the field at Coachella</div>
-                      <div class="bp-card__desc">Own sign on-site. Built with sculpture + music artists to enhance being there.</div>
+                      <div class="bp-card__desc">Own sign on-site. Built with sculpture + music artists.</div>
                       <div class="bp-card__tags"><span>AR</span><span>Field</span></div>
                     </div>
                   </div>
@@ -163,9 +202,8 @@
               </div>
             </div>
 
-            <!-- CHRONO -->
             <div class="bp-section">
-              <div class="bp-section__head"><h2>Chrono</h2><span>newest → oldest — add the next 9 right here</span></div>
+              <div class="bp-section__head"><h2>Chrono</h2><span>newest → oldest — next 9 go here</span></div>
               <div class="bp-grid">
                 <a class="bp-card" href="sleepfuzz/">
                   <div class="bp-card__frame">
@@ -186,7 +224,7 @@
                     <div class="bp-card__body">
                       <div class="bp-card__meta">Coca-Cola × Marvel · AR</div>
                       <div class="bp-card__title">The scrappy can-track demo that greenlit it</div>
-                      <div class="bp-card__desc">Cylindrical tracking proof-of-concept that moved deck to production.</div>
+                      <div class="bp-card__desc">Cylindrical tracking proof that moved deck to production.</div>
                       <div class="bp-card__tags"><span>AR</span><span>CPG</span></div>
                     </div>
                   </div>
@@ -198,7 +236,7 @@
                     <div class="bp-card__body">
                       <div class="bp-card__meta">Wendy's · Horizon Worlds</div>
                       <div class="bp-card__title">Built with the community, not around it</div>
-                      <div class="bp-card__desc">First brand activation in Horizon Worlds — 3 worlds, 2 community creators.</div>
+                      <div class="bp-card__desc">First brand activation in Horizon Worlds — 3 worlds.</div>
                       <div class="bp-card__tags"><span>VR</span><span>Community</span></div>
                     </div>
                   </div>
@@ -210,7 +248,7 @@
                     <div class="bp-card__body">
                       <div class="bp-card__meta">Virgin Voyages · AR Ad</div>
                       <div class="bp-card__title">Sea-themed AR fortune teller</div>
-                      <div class="bp-card__desc">Mermaids, starfish, compasses — first-of-its-kind AR ad on Meta.</div>
+                      <div class="bp-card__desc">Mermaids, starfish, compasses — first AR ad on Meta.</div>
                       <div class="bp-card__tags"><span>AR</span><span>Ads</span></div>
                     </div>
                   </div>
@@ -222,7 +260,7 @@
                     <div class="bp-card__body">
                       <div class="bp-card__meta">Independent · Horizon Worlds</div>
                       <div class="bp-card__title">Hill Valley — to learn the tools</div>
-                      <div class="bp-card__desc">DeLorean wheels for rigs, foils for shaders, Square for scale. Now archived.</div>
+                      <div class="bp-card__desc">Wheels for rigs, foils for shaders, Square for scale.</div>
                       <div class="bp-card__tags"><span>VR</span><span>Prototype</span></div>
                     </div>
                   </div>
@@ -234,7 +272,7 @@
                     <div class="bp-card__body">
                       <div class="bp-card__meta">Kansas City · Snapchat</div>
                       <div class="bp-card__title">Charlie Parker at 18 feet tall</div>
-                      <div class="bp-card__desc">World Marker anchored to the KC memorial the week the feature shipped.</div>
+                      <div class="bp-card__desc">World Marker on the KC memorial the week it shipped.</div>
                       <div class="bp-card__tags"><span>Snapchat</span><span>KC</span></div>
                     </div>
                   </div>
@@ -244,11 +282,13 @@
           </div>
         </div>
 
-        <div class="bp-note">
-          Adding 8–9 more? Drop them in the Chrono grid — same <code>bp-card</code>, same <code>16:10</code>. No masonry tuning. Products keep the pink <span style="display:inline-block;background:var(--pink);color:#fff;padding:.1rem .35rem;border-radius:999px;font-size:.7rem;vertical-align:middle;">Product</span> badge. <a href="/">Back to home</a>.
+        <div class="bp-note">Add 8–9 more — drop them in Chrono, same 16:10 sheet, same drafting marks. No retuning. <a href="/">Back to home</a>.</div>
+        <div class="bp-sheet__foot">
+          <span>LH-W / LH-P · Lukehurd.com Work Index · Drawn L. Hurd</span>
+          <span>10 sheets · 16:10 · Products badged</span>
         </div>
       </div>
-    </section>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner wrap">
