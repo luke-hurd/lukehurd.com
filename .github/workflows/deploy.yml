@@ -1,0 +1,84 @@
+name: deploy
+
+on:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Determine target
+        id: target
+        run: |
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            echo "host_path=/var/www/lukehurd.com/public_html" >> "$GITHUB_OUTPUT"
+            echo "url=https://www.lukehurd.com/" >> "$GITHUB_OUTPUT"
+            echo "env=live" >> "$GITHUB_OUTPUT"
+          else
+            echo "host_path=/var/www/dev.lukehurd.com/public_html" >> "$GITHUB_OUTPUT"
+            echo "url=https://dev.lukehurd.com/" >> "$GITHUB_OUTPUT"
+            echo "env=staging" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null || true
+          # also try without hashing if scan failed
+          ssh-keyscan "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Rsync public_html → target
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          USER="${DEPLOY_USER:-root}"
+          HOST="$DEPLOY_HOST"
+          DEST="${{ steps.target.outputs.host_path }}"
+          echo "Deploying to $USER@$HOST:$DEST (${{ steps.target.outputs.env }})"
+          rsync -avz --no-perms --no-times \
+            --exclude='.htaccess' \
+            --exclude='spotify-config.php' \
+            --exclude='.spotify-tokens.json' \
+            --exclude='api/AuthKey_*.p8' \
+            --exclude='api/*_tokens.json' \
+            --exclude='api/*tokens.json' \
+            --exclude='sensor-debug.log' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new" \
+            public_html/ "$USER@$HOST:$DEST/"
+
+      - name: Fix ownership
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          USER="${DEPLOY_USER:-root}"
+          HOST="$DEPLOY_HOST"
+          DEST="${{ steps.target.outputs.host_path }}"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "$USER@$HOST" "chown -R www-data:www-data '$DEST' && find '$DEST' -type d -exec chmod 755 {} \; && find '$DEST' -type f -exec chmod 644 {} \; && echo ownership fixed"
+
+      - name: Verify
+        run: |
+          URL="${{ steps.target.outputs.url }}"
+          echo "Verifying $URL"
+          # staging is cookie-gated — verify with devkey
+          if [ "${{ steps.target.outputs.env }}" = "staging" ]; then
+            # devkey is in SERVER.md; verify helper also allows assets unauthenticated.
+            # We verify an asset endpoint through the gate.
+            curl -fsSI "$URL" -H "Cookie: lukehurd_dev=a4126d2e21d887d93862007b" | head -n 20
+            # also verify gate is active (no cookie → 403 on HTML)
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
+            echo "Unauthenticated HTML status: $CODE (expect 403 if gate active, 200 if not yet provisioned)"
+          else
+            curl -fsSI "$URL" | head -n 20
+          fi
+
+      - name: Cleanup key
+        if: always()
+        run: shred -u ~/.ssh/deploy_key 2>/dev/null || rm -f ~/.ssh/deploy_key

@@ -1,0 +1,9 @@
+# Live data storage - don't commit actual data
+lukedata.json
+
+# Environment/config files with secrets
+.env
+config.local.php
+
+pov/
+pov_metadata.json

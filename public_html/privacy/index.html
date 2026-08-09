@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Privacy Policy - SleepFuzz</title>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg: #0d0f14;
+			--surface: #13161e;
+			--border: #1e2330;
+			--accent: #6b8cff;
+			--accent-soft: rgba(107, 140, 255, 0.08);
+			--text-primary: #e8eaf0;
+			--text-secondary: #8b90a0;
+			--text-muted: #4a5068;
+			--pill-bg: #1a1e2a;
+		}
+
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+
+		body {
+			background: var(--bg);
+			color: var(--text-primary);
+			font-family: 'DM Sans', sans-serif;
+			font-weight: 300;
+			line-height: 1.75;
+			min-height: 100vh;
+			padding: 60px 20px 100px;
+		}
+
+		/* Subtle starfield background */
+		body::before {
+			content: '';
+			position: fixed;
+			inset: 0;
+			background-image:
+				radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 100%),
+				radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.12) 0%, transparent 100%),
+				radial-gradient(1px 1px at 55% 70%, rgba(255,255,255,0.1) 0%, transparent 100%),
+				radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.08) 0%, transparent 100%),
+				radial-gradient(1px 1px at 90% 55%, rgba(255,255,255,0.1) 0%, transparent 100%),
+				radial-gradient(1px 1px at 35% 90%, rgba(255,255,255,0.07) 0%, transparent 100%),
+				radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.09) 0%, transparent 100%);
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		.container {
+			max-width: 720px;
+			margin: 0 auto;
+			position: relative;
+			z-index: 1;
+		}
+
+		/* Header */
+		.header {
+			margin-bottom: 56px;
+			animation: fadeUp 0.6s ease both;
+		}
+
+		.app-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: var(--pill-bg);
+			border: 1px solid var(--border);
+			border-radius: 100px;
+			padding: 6px 14px 6px 8px;
+			margin-bottom: 28px;
+			font-size: 13px;
+			color: var(--text-secondary);
+			letter-spacing: 0.02em;
+		}
+
+		.app-icon {
+			width: 22px;
+			height: 22px;
+			background: linear-gradient(135deg, #4a6cf7, #8b5cf6);
+			border-radius: 6px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 12px;
+		}
+
+		h1 {
+			font-family: 'DM Serif Display', serif;
+			font-size: clamp(36px, 5vw, 52px);
+			font-weight: 400;
+			line-height: 1.1;
+			letter-spacing: -0.02em;
+			color: var(--text-primary);
+			margin-bottom: 16px;
+		}
+
+		.subtitle {
+			color: var(--text-secondary);
+			font-size: 15px;
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			flex-wrap: wrap;
+		}
+
+		.subtitle span {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.dot {
+			width: 3px;
+			height: 3px;
+			background: var(--text-muted);
+			border-radius: 50%;
+		}
+
+		/* Commitment banner */
+		.commitment {
+			background: var(--accent-soft);
+			border: 1px solid rgba(107, 140, 255, 0.2);
+			border-radius: 14px;
+			padding: 20px 24px;
+			margin-bottom: 48px;
+			display: flex;
+			gap: 16px;
+			align-items: flex-start;
+			animation: fadeUp 0.6s 0.1s ease both;
+		}
+
+		.commitment-icon {
+			font-size: 20px;
+			line-height: 1;
+			margin-top: 2px;
+			flex-shrink: 0;
+		}
+
+		.commitment p {
+			font-size: 14px;
+			color: rgba(200, 210, 255, 0.85);
+			line-height: 1.6;
+		}
+
+		.commitment strong {
+			color: var(--accent);
+			font-weight: 500;
+		}
+
+		/* Quick summary pills */
+		.summary-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+			gap: 10px;
+			margin-bottom: 56px;
+			animation: fadeUp 0.6s 0.2s ease both;
+		}
+
+		.summary-pill {
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 16px;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.summary-pill .pill-icon {
+			font-size: 18px;
+		}
+
+		.summary-pill .pill-label {
+			font-size: 11px;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: var(--text-muted);
+			font-weight: 500;
+		}
+
+		.summary-pill .pill-value {
+			font-size: 13px;
+			color: var(--text-primary);
+			font-weight: 400;
+		}
+
+		/* Sections */
+		.section {
+			border-top: 1px solid var(--border);
+			padding: 36px 0;
+			animation: fadeUp 0.6s ease both;
+		}
+
+		.section:last-of-type {
+			border-bottom: 1px solid var(--border);
+		}
+
+		.section-header {
+			display: flex;
+			align-items: baseline;
+			gap: 12px;
+			margin-bottom: 16px;
+		}
+
+		.section-number {
+			font-size: 11px;
+			color: var(--accent);
+			font-weight: 500;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			min-width: 28px;
+		}
+
+		h2 {
+			font-family: 'DM Serif Display', serif;
+			font-size: 20px;
+			font-weight: 400;
+			color: var(--text-primary);
+			letter-spacing: -0.01em;
+		}
+
+		.section p {
+			font-size: 15px;
+			color: var(--text-secondary);
+			padding-left: 40px;
+			margin-bottom: 12px;
+		}
+
+		.section p:last-child {
+			margin-bottom: 0;
+		}
+
+		/* Callout blocks */
+		.callout {
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-left: 3px solid var(--accent);
+			border-radius: 0 10px 10px 0;
+			padding: 14px 18px;
+			margin: 16px 0 0 40px;
+			font-size: 13.5px;
+			color: var(--text-secondary);
+			line-height: 1.65;
+		}
+
+		.callout a {
+			color: var(--accent);
+			text-decoration: none;
+		}
+
+		.callout a:hover {
+			text-decoration: underline;
+		}
+
+		/* Contact */
+		.contact-block {
+			margin-top: 48px;
+			padding: 28px 32px;
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: 16px;
+			animation: fadeUp 0.6s ease both;
+		}
+
+		.contact-block h3 {
+			font-family: 'DM Serif Display', serif;
+			font-size: 18px;
+			font-weight: 400;
+			margin-bottom: 10px;
+		}
+
+		.contact-block p {
+			font-size: 14px;
+			color: var(--text-secondary);
+			margin-bottom: 14px;
+		}
+
+		.contact-email {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: var(--accent-soft);
+			border: 1px solid rgba(107, 140, 255, 0.25);
+			color: var(--accent);
+			border-radius: 8px;
+			padding: 10px 16px;
+			font-size: 14px;
+			text-decoration: none;
+			transition: background 0.2s;
+		}
+
+		.contact-email:hover {
+			background: rgba(107, 140, 255, 0.14);
+		}
+
+		/* Footer */
+		footer {
+			margin-top: 56px;
+			padding-top: 24px;
+			border-top: 1px solid var(--border);
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 12px;
+			font-size: 12px;
+			color: var(--text-muted);
+		}
+
+		/* Animations */
+		@keyframes fadeUp {
+			from { opacity: 0; transform: translateY(16px); }
+			to   { opacity: 1; transform: translateY(0); }
+		}
+
+		.section:nth-of-type(1) { animation-delay: 0.25s; }
+		.section:nth-of-type(2) { animation-delay: 0.30s; }
+		.section:nth-of-type(3) { animation-delay: 0.35s; }
+		.section:nth-of-type(4) { animation-delay: 0.40s; }
+		.section:nth-of-type(5) { animation-delay: 0.45s; }
+		.section:nth-of-type(6) { animation-delay: 0.50s; }
+		.section:nth-of-type(7) { animation-delay: 0.55s; }
+		.contact-block { animation-delay: 0.6s; }
+		footer { animation: fadeUp 0.6s 0.65s ease both; }
+
+		@media (max-width: 480px) {
+			body { padding: 40px 16px 80px; }
+			.section p, .callout { padding-left: 0; margin-left: 0; }
+			.summary-grid { grid-template-columns: 1fr 1fr; }
+		}
+	</style>
+</head>
+<body>
+<div class="container">
+
+	<!-- Header -->
+	<header class="header">
+		<div class="app-badge">
+			<div class="app-icon">💤</div>
+			SleepFuzz
+		</div>
+		<h1>Privacy Policy</h1>
+		<div class="subtitle">
+			<span>Effective March 11, 2026</span>
+			<span class="dot"></span>
+			<span>Version 1.0</span>
+		</div>
+	</header>
+
+	<!-- Commitment banner -->
+	<div class="commitment">
+		<div class="commitment-icon">🔒</div>
+		<p><strong>Our core commitment:</strong> SleepFuzz is designed with privacy as a foundation, not an afterthought. We do not collect, store, transmit, or share any personal information. Your data stays on your device — always.</p>
+	</div>
+
+	<!-- Quick summary pills -->
+	<div class="summary-grid">
+		<div class="summary-pill">
+			<span class="pill-icon">🚫</span>
+			<span class="pill-label">Data Collected</span>
+			<span class="pill-value">None</span>
+		</div>
+		<div class="summary-pill">
+			<span class="pill-icon">📡</span>
+			<span class="pill-label">Data Transmitted</span>
+			<span class="pill-value">None</span>
+		</div>
+		<div class="summary-pill">
+			<span class="pill-icon">🎯</span>
+			<span class="pill-label">Advertising / Tracking</span>
+			<span class="pill-value">None</span>
+		</div>
+		<div class="summary-pill">
+			<span class="pill-icon">💳</span>
+			<span class="pill-label">Payments Processed By</span>
+			<span class="pill-value">Apple App Store</span>
+		</div>
+	</div>
+
+	<!-- Sections -->
+	<section class="section">
+		<div class="section-header">
+			<span class="section-number">01</span>
+			<h2>Scope of This Policy</h2>
+		</div>
+		<p>This Privacy Policy applies to SleepFuzz (the "App"), developed and published as an iOS application. It describes our practices regarding information — specifically, the absence of any data collection — and how in-app purchase transactions are handled exclusively by Apple.</p>
+		<p>By using SleepFuzz, you acknowledge and agree to the practices described in this policy.</p>
+	</section>
+
+	<section class="section">
+		<div class="section-header">
+			<span class="section-number">02</span>
+			<h2>Information We Collect</h2>
+		</div>
+		<p>SleepFuzz collects <strong style="color: var(--text-primary);">no personal information whatsoever.</strong> This includes, but is not limited to:</p>
+		<div class="callout">
+			We do not collect your name, email address, phone number, device identifiers, IP address, location data, usage statistics, crash reports, behavioral data, biometric data, or any other personally identifiable information.
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="section-header">
+			<span class="section-number">03</span>
+			<h2>How Your Data Is Stored</h2>
+		</div>
+		<p>All preferences, settings, and any listening history generated by your use of SleepFuzz are stored <strong style="color: var(--text-primary);">locally on your device only</strong>, using iOS standard on-device storage.</p>
+		<p>We have no servers, no databases, and no infrastructure to receive or store your data. We cannot access, view, retrieve, or modify anything stored on your device.</p>
+	</section>
+
+	<section class="section">
+		<div class="section-header">
+			<span class="section-number">04</span>
+			<h2>In-App Purchases</h2>
+		</div>
+		<p>SleepFuzz offers optional in-app purchases processed exclusively through <strong style="color: var(--text-primary);">Apple's App Store</strong>. We do not handle, process, store, or have access to your payment information at any time.</p>
+		<p>Apple manages all billing, payment processing, receipts, and subscription management. Your purchase history, payment methods, and transaction data are governed by Apple's terms and privacy policy.</p>
+		<div class="callout">
+			To review Apple's data practices related to purchases, visit <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a> and the <a href="https://www.apple.com/legal/internet-services/itunes/us/terms.html" target="_blank" rel="noopener">Apple Media Services Terms and Conditions</a>.
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="section-header">
+			<span class="section-number">05</span>
+			<h2>Third-Party Services &amp; Analytics</h2>
+		</div>
+		<p>SleepFuzz does not integrate any third-party analytics platforms, advertising networks, crash reporting tools, marketing SDKs, or social media tracking. There are no third parties receiving any information about you or your usage of this App.</p>
+	</section>
+
+	<section class="section">
+		<div class="section-header">
+			<span class="section-number">06</span>
+			<h2>Children's Privacy</h2>
+		</div>
+		<p>SleepFuzz does not knowingly collect any information from anyone, including children under the age of 13. Because we collect no data at all, the App is compliant with the Children's Online Privacy Protection Act (COPPA) by design.</p>
+	</section>
+
+	<section class="section">
+		<div class="section-header">
+			<span class="section-number">07</span>
+			<h2>Changes to This Policy</h2>
+		</div>
+		<p>We may update this Privacy Policy if our practices change. Any updates will be reflected on this page with a revised "Effective" date. We encourage you to review this policy periodically.</p>
+		<p>Continued use of the App after any changes constitutes your acceptance of the updated policy. Because we collect no data, no retroactive changes to data handling will ever apply.</p>
+	</section>
+
+	<!-- Contact -->
+	<div class="contact-block">
+		<h3>Questions About Privacy?</h3>
+		<p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please reach out directly.</p>
+		<a class="contact-email" href="mailto:sleepfuzz@lukehurd.com">
+			✉️ sleepfuzz@lukehurd.com
+		</a>
+	</div>
+
+	<!-- Footer -->
+	<footer>
+		<span>SleepFuzz &copy; 2026</span>
+		<span>Privacy Policy v1.0 &mdash; March 11, 2026</span>
+	</footer>
+
+</div>
+</body>
+</html>

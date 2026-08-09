@@ -1,0 +1,61 @@
+# ── lukehurd.com — never commit secrets or big media ──
+
+# Keep local server doc out of git (has live SSH/DB creds)
+SERVER.md
+
+# Env / local config
+.env
+.env.*
+!.env.example
+
+# Spotify
+spotify-config.php
+.spotify-tokens.json
+public_html/spotify-config.php
+public_html/.spotify-tokens.json
+
+# TalkTrack / other app configs with secrets
+public_html/api/talktrack-config.php
+public_html/api/*_tokens.json
+public_html/api/AuthKey_*.p8
+
+# Generic API secrets
+public_html/api/*.p8
+
+# Debug / ephemeral
+sensor-debug.log
+public_html/sensor-debug.log
+*.log
+
+# Big media — server/CDN only, not git
+videos/
+*.mp4
+*.mov
+*.webm
+public_html/videos/
+public_html/**/*.mp4
+public_html/**/*.mov
+public_html/**/*.webm
+
+# Live .htaccess holds Stripe/Keygen secrets — hand-edited on the box, not in git
+public_html/.htaccess
+public_html/**/.htaccess.bak
+public_html/**/.htaccess.bak-*
+
+# Keygen / Stripe ephemeral
+public_html/api/license-check.php.bak
+
+# OS
+.DS_Store
+Thumbs.db
+._*
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# Node (if any tooling is added later)
+node_modules/
+dist/

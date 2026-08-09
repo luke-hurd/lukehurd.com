@@ -1,0 +1,10 @@
+# Protect APNs private key from web access
+<Files "*.p8">
+    Order Allow,Deny
+    Deny from all
+</Files>
+# Also protect JSON data files
+<Files "*.json">
+    Order Allow,Deny
+    Deny from all
+</Files>

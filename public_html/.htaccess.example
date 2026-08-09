@@ -1,0 +1,10 @@
+<files wp-config.php>
+order allow,deny
+deny from all
+</files>
+
+# Secrets are set via SetEnv on the live box — not committed.
+# Example only. Real values live in /var/www/lukehurd.com/public_html/.htaccess on SINGULARITY.
+# SetEnv STRIPE_WEBHOOK_SECRET "whsec_..."
+# SetEnv KEYGEN_API_TOKEN "prod-..."
+# SetEnv STRIPE_SECRET_KEY "sk_live_..."

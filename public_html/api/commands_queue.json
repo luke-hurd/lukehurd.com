@@ -1,0 +1,24 @@
+[
+    {
+        "id": "cmd_69da094f4e079",
+        "type": "ping_watch",
+        "name": "Ping Watch",
+        "requiresApproval": false,
+        "status": "executed",
+        "createdAt": "2026-04-11T08:41:51+00:00",
+        "fromIP": "799f3bcc",
+        "message": null,
+        "executedAt": "2026-04-11T09:01:27+00:00"
+    },
+    {
+        "id": "cmd_69da09bc7247c",
+        "type": "custom_notify",
+        "name": "Custom Note",
+        "requiresApproval": false,
+        "status": "executed",
+        "createdAt": "2026-04-11T08:43:40+00:00",
+        "fromIP": "799f3bcc",
+        "message": "hey luke, watching ya",
+        "executedAt": "2026-04-11T09:01:27+00:00"
+    }
+]

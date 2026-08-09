@@ -1,0 +1,29 @@
+{
+    "trackingSince": "2025-12-08T16:03:24+00:00",
+    "lastUpdate": "2026-04-14T12:38:06+00:00",
+    "dataPoints": 82562,
+    "today": {
+        "date": "2026-04-14",
+        "dataPoints": 4538,
+        "totalHeartRate": 322198,
+        "avgHeartRate": 71,
+        "minHeartRate": 71,
+        "maxHeartRate": 71,
+        "totalSteps": 2823,
+        "totalCalories": 0
+    },
+    "week": {
+        "weekStart": "2025-12-08",
+        "dataPoints": 0
+    },
+    "month": {
+        "month": "2025-12",
+        "dataPoints": 0
+    },
+    "allTime": {
+        "dataPoints": 82546,
+        "totalHeartRate": 5860915,
+        "avgHeartRate": 71.00180505415162,
+        "daysTracked": 37
+    }
+}

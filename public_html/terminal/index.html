@@ -1,0 +1,590 @@
+<html>
+	<head>
+		<title>
+			LUKEHURDLUKEHURDLUKEHURDLUKEHURDLUKEHURDLUKEHURDLUKE
+		</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		<meta name="robots" content="noindex, nofollow">
+		<link rel="icon" type="image/jpeg" href="../images/fusion.jpg">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+		<link type="text/css" rel="stylesheet" href="../main2.css">
+		<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+		<script src="../js/jquery.terminal-2.43.0.js"></script>
+		<script src="../js/jquery.mousewheel-min.js"></script>
+		<link href="../css/jquery.terminal-2.43.0.css" rel="stylesheet"/>
+	</head>
+	<body>
+		<div class="container">
+		  <input type="checkbox" id="switch" checked style="display:none;">
+		  <audio id="crt-on-sound" preload="auto" style="display:none;">
+			<source src="../sounds/crt-on.m4a" type="audio/mp4">
+		  </audio>
+		  <audio id="crt-off-sound" preload="auto" style="display:none;">
+			<source src="../sounds/crt-off.m4a" type="audio/mp4">
+		  </audio>
+		  <div class="screen scanlines">
+			<div class="contents terminal-view active">
+				<div class="screentext">
+									</div>
+			</div>
+			<div class="contents test-app-view">
+				<div class="gui-loading">
+					<div class="bios-boot" id="bios-boot"></div>
+					<div class="mac-boot-screen" id="mac-boot-screen" style="display:none;">
+						<div class="mac-happy-icon">🖥️</div>
+						<div class="mac-boot-text">Welcome to Lukentosh.</div>
+						<div class="mac-progress-container">
+							<div class="mac-progress-bar">
+								<div class="mac-progress-fill"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<div class="gui-shutting-down">
+					<div class="mac-shutdown-screen">
+						<div class="mac-shutdown-icon">🖥️</div>
+						<div class="mac-shutdown-text">It is now safe to turn off your Lukentosh.</div>
+					</div>
+				</div>
+				
+				<div class="gui-desktop mac-desktop">
+					<div class="mac-menu-bar">
+						<ul role="menu-bar" class="mac-menu-items">
+							<li role="menu-item" class="apple-menu" aria-haspopup="true">
+								<span class="apple-icon"></span>
+								<ul role="menu">
+									<li role="menu-item"><a href="#" id="menu-about">About This Lukentosh...</a></li>
+									<li role="menu-item" class="divider"></li>
+									<li role="menu-item"><a href="#" id="menu-shutdown">Shut Down</a></li>
+								</ul>
+							</li>
+							<li role="menu-item" aria-haspopup="true">
+								File
+								<ul role="menu">
+									<li role="menu-item"><a href="#" id="menu-new">New Folder</a></li>
+									<li role="menu-item"><a href="#" id="menu-open">Open</a></li>
+									<li role="menu-item" class="divider"></li>
+									<li role="menu-item"><a href="#" id="menu-close">Close Window</a></li>
+								</ul>
+							</li>
+							<li role="menu-item" aria-haspopup="true">
+								Luke
+								<ul role="menu">
+									<li role="menu-item"><a href="#" id="menu-luke-pov">🕶️ Luke's POV</a></li>
+									<li role="menu-item" class="divider"></li>
+									<li role="menu-item"><a href="#" id="menu-luke-vitals">❤️ Luke's Vitals</a></li>
+									<li role="menu-item"><a href="#" id="menu-luke-activity">🏃 Luke's Activity</a></li>
+									<li role="menu-item" class="divider"></li>
+									<li role="menu-item"><a href="#" id="menu-luke-device">📱 Luke's Devices</a></li>
+									<li role="menu-item"><a href="#" id="menu-luke-context">📅 Luke's Schedule</a></li>
+									<li role="menu-item" class="divider"></li>
+									<li role="menu-item"><a href="#" id="menu-luke-media">🎵 Luke's Media</a></li>
+									<li role="menu-item"><a href="#" id="menu-luke-spotify">🎧 Luke's Spotify</a></li>
+								</ul>
+							</li>
+							<li role="menu-item" aria-haspopup="true">
+								View
+								<ul role="menu">
+									<li role="menu-item"><a href="#" id="menu-view-icons">by Icon</a></li>
+									<li role="menu-item"><a href="#" id="menu-view-name">by Name</a></li>
+									<li role="menu-item" class="divider"></li>
+									<li role="menu-item"><a href="#" id="menu-toggle-widgets">Show/Hide Widgets</a></li>
+								</ul>
+							</li>
+							<li role="menu-item" aria-haspopup="true">
+								Special
+								<ul role="menu">
+									<li role="menu-item"><a href="#" id="menu-terminal">Return to Terminal</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+					
+					<div class="desktop-area">
+						<div class="desktop-widget widget-heart" id="widget-heart">
+							<div class="widget-icon">💓</div>
+							<div class="widget-value" id="widget-hr-value">--</div>
+							<div class="widget-label">BPM</div>
+							<div class="widget-source" id="widget-hr-source">⌚</div>
+						</div>
+						
+						<div class="desktop-widget widget-activity" id="widget-activity">
+							<div class="widget-activity-icon" id="widget-activity-icon">🧍</div>
+							<div class="widget-activity-text" id="widget-activity-text">Stationary</div>
+							<div class="widget-steps">
+								<span class="widget-steps-icon">👟</span>
+								<span id="widget-steps-value">0</span>
+							</div>
+						</div>
+						
+						<div class="desktop-widget widget-battery" id="widget-battery">
+							<div class="widget-battery-row">
+								<span class="widget-battery-icon">📱</span>
+								<span class="widget-battery-value" id="widget-iphone-battery">--%</span>
+							</div>
+							<div class="widget-battery-row">
+								<span class="widget-battery-icon">⌚</span>
+								<span class="widget-battery-value" id="widget-watch-battery">--%</span>
+							</div>
+						</div>
+						
+						<div class="desktop-widget widget-nowplaying" id="widget-nowplaying" style="display:none;">
+							<div class="widget-np-icon" id="widget-np-icon">🎵</div>
+							<div class="widget-np-info">
+								<div class="widget-np-song" id="widget-np-song">Not Playing</div>
+								<div class="widget-np-artist" id="widget-np-artist">—</div>
+							</div>
+						</div>
+						
+						<div class="desktop-icon" id="my-computer-icon">
+							<span class="desktop-icon-img">💾</span>
+							<span class="desktop-icon-text">Lukentosh HD</span>
+						</div>
+						
+						<div class="desktop-icon" id="live-data-icon">
+							<span class="desktop-icon-img">📡</span>
+							<span class="desktop-icon-text">Luke Status</span>
+						</div>
+						
+						<div class="desktop-watermark">
+							<span class="watermark-text">Luke's Lukentosh</span>
+							<span class="watermark-version">System 6.0.8L</span>
+						</div>
+						
+						<div class="window mac-window" id="text-window" style="display:none;">
+							<div class="title-bar" id="text-window-header">
+								<button aria-label="Close" class="close" id="text-window-close"></button>
+								<h1 class="title"><span class="window-title-text">about.txt</span></h1>
+								<button aria-label="Resize" class="resize" id="text-window-max"></button>
+							</div>
+							<div class="separator"></div>
+							<div class="window-pane window-content">
+								<pre>Loading document...</pre>
+							</div>
+							<div class="mac-resize-handle" id="text-window-resize"></div>
+						</div>
+
+						<div class="window mac-window file-explorer" id="explorer-window" style="display:none;">
+							<div class="title-bar" id="explorer-window-header">
+								<button aria-label="Close" class="close" id="explorer-window-close"></button>
+								<h1 class="title"><span class="window-title-text">Lukentosh HD</span></h1>
+								<button aria-label="Resize" class="resize" id="explorer-window-max"></button>
+							</div>
+							<div class="separator"></div>
+							<div class="details-bar">
+								<span id="explorer-item-count">0 items</span>
+								<span id="explorer-disk-space">Available</span>
+							</div>
+							<div class="explorer-content window-pane" id="explorer-content">
+							</div>
+							<div class="mac-resize-handle" id="explorer-window-resize"></div>
+						</div>
+						
+						<div class="window mac-window live-data-window" id="livedata-window" style="display:none;">
+							<div class="title-bar" id="livedata-window-header">
+								<button aria-label="Close" class="close" id="livedata-window-close"></button>
+								<h1 class="title"><span class="window-title-text">Luke Status</span></h1>
+								<button aria-label="Resize" class="resize" id="livedata-window-max"></button>
+							</div>
+							<div class="separator"></div>
+							
+							<div class="livedata-tabs">
+								<button class="livedata-tab active" data-tab="overview">Overview</button>
+								<button class="livedata-tab" data-tab="health">Health</button>
+								<button class="livedata-tab" data-tab="device">Device</button>
+								<button class="livedata-tab" data-tab="context">Context</button>
+							</div>
+							
+							<div class="livedata-statusbar">
+								<div class="livedata-status-left">
+									<span class="status-indicator" id="livedata-status">
+										<span class="status-dot offline"></span>
+										<span class="status-text">Connecting...</span>
+									</span>
+								</div>
+								<div class="livedata-status-right">
+									<span class="status-update" id="livedata-last-update">—</span>
+									<span class="status-syncs">Syncs: <span id="ld-sync-count">0</span></span>
+								</div>
+							</div>
+							
+							<div class="livedata-content window-pane" id="livedata-content">
+								
+								<div class="livedata-tab-content active" id="tab-overview">
+									<div class="ld-hero" id="ld-watch-hero" style="display:none;">
+										<div class="ld-hero-left">
+											<div class="ld-hero-hr">
+												<span class="ld-hero-hr-icon">💓</span>
+												<span class="ld-hero-hr-value" id="ld-watch-hero-hr">--</span>
+												<span class="ld-hero-hr-unit">BPM</span>
+											</div>
+											<div class="ld-hero-resting" id="ld-watch-hero-resting"></div>
+										</div>
+										<div class="ld-hero-right">
+											<div class="ld-hero-badge">
+												<span class="ld-hero-live-dot"></span>
+												<span>LIVE</span>
+											</div>
+											<div class="ld-hero-watch-info">
+												<span id="ld-watch-hero-battery"></span>
+												<span id="ld-watch-hero-model"></span>
+											</div>
+										</div>
+										<div class="ld-hero-session" id="ld-watch-session" style="display:none;">
+											<span class="ld-session-badge">TRACKING</span>
+											<span class="ld-session-duration" id="ld-watch-session-duration">0:00</span>
+										</div>
+									</div>
+									
+									<div class="ld-quick-stats">
+										<div class="ld-stat-card" id="ld-stat-hr">
+											<div class="ld-stat-icon">❤️</div>
+											<div class="ld-stat-value" id="ld-heartrate">—</div>
+											<div class="ld-stat-label">Heart Rate</div>
+											<div class="ld-stat-source" id="ld-vitals-badge"></div>
+										</div>
+										<div class="ld-stat-card" id="ld-stat-steps">
+											<div class="ld-stat-icon">👟</div>
+											<div class="ld-stat-value" id="ld-steps">—</div>
+											<div class="ld-stat-label">Steps</div>
+											<div class="ld-stat-source" id="ld-activity-badge"></div>
+										</div>
+										<div class="ld-stat-card" id="ld-stat-calories">
+											<div class="ld-stat-icon">🔥</div>
+											<div class="ld-stat-value"><span id="ld-calories">—</span><span class="ld-goal" id="ld-calories-goal"></span></div>
+											<div class="ld-stat-label">Move</div>
+										</div>
+										<div class="ld-stat-card" id="ld-stat-battery">
+											<div class="ld-stat-icon" id="ld-battery-icon">🔋</div>
+											<div class="ld-stat-value" id="ld-battery">—</div>
+											<div class="ld-stat-label">iPhone</div>
+										</div>
+									</div>
+									
+									<div class="ld-rings-section" id="ld-rings" style="display:none;">
+										<div class="ld-section-title">Activity Rings</div>
+										<div class="ld-rings-grid">
+											<div class="ld-ring-item ld-ring-move">
+												<div class="ld-ring-value"><span id="ld-ring-move">—</span></div>
+												<div class="ld-ring-goal" id="ld-ring-move-goal"></div>
+												<div class="ld-ring-label">MOVE</div>
+											</div>
+											<div class="ld-ring-item ld-ring-exercise">
+												<div class="ld-ring-value"><span id="ld-exercise">—</span></div>
+												<div class="ld-ring-goal" id="ld-exercise-goal"></div>
+												<div class="ld-ring-label">EXERCISE</div>
+											</div>
+											<div class="ld-ring-item ld-ring-stand">
+												<div class="ld-ring-value"><span id="ld-stand">—</span></div>
+												<div class="ld-ring-goal" id="ld-stand-goal"></div>
+												<div class="ld-ring-label">STAND</div>
+											</div>
+										</div>
+									</div>
+									
+									<div class="ld-activity-bar">
+										<span class="ld-activity-icon" id="ld-activity-icon">🧍</span>
+										<span class="ld-activity-text" id="ld-activity-type">Unknown</span>
+										<span class="ld-activity-network" id="ld-network-icon">📶</span>
+										<span class="ld-activity-network-text" id="ld-network">—</span>
+									</div>
+									
+								</div>
+								
+								<div class="livedata-tab-content" id="tab-health">
+									<div class="ld-card">
+										<div class="ld-card-header">
+											<span class="ld-card-title">❤️ Vitals</span>
+											<span class="ld-card-badge" id="ld-health-badge"></span>
+										</div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">Heart Rate</span><span class="ld-item-value" id="ld-health-hr">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">HRV</span><span class="ld-item-value" id="ld-hrv">—</span></div>
+											<div class="ld-card-item" id="ld-resting-hr-row"><span class="ld-item-label">Resting HR</span><span class="ld-item-value" id="ld-resting-hr">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">SpO₂</span><span class="ld-item-value" id="ld-spo2">—</span></div>
+											<div class="ld-card-item" id="ld-resp-rate-row"><span class="ld-item-label">Breathing</span><span class="ld-item-value" id="ld-resp-rate">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Sleep</span><span class="ld-item-value" id="ld-sleep">—</span></div>
+										</div>
+									</div>
+									<div class="ld-card">
+										<div class="ld-card-header"><span class="ld-card-title">🏃 Activity</span></div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">Steps</span><span class="ld-item-value" id="ld-health-steps">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Distance</span><span class="ld-item-value" id="ld-distance">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Flights</span><span class="ld-item-value" id="ld-flights">—</span></div>
+											<div class="ld-card-item" id="ld-exercise-row"><span class="ld-item-label">Exercise</span><span class="ld-item-value"><span id="ld-health-exercise">—</span><span class="ld-goal" id="ld-health-exercise-goal"></span></span></div>
+											<div class="ld-card-item" id="ld-stand-row"><span class="ld-item-label">Stand</span><span class="ld-item-value"><span id="ld-health-stand">—</span><span class="ld-goal" id="ld-health-stand-goal"></span></span></div>
+										</div>
+									</div>
+									<div class="ld-card" id="ld-watch-sensors-section" style="display:none;">
+										<div class="ld-card-header"><span class="ld-card-title">⌚ Watch Sensors</span><span class="ld-card-badge watch">Watch</span></div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">VO₂ Max</span><span class="ld-item-value"><span id="ld-vo2max">—</span> <span class="ld-subtext" id="ld-vo2max-context"></span></span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Noise</span><span class="ld-item-value"><span id="ld-noise-level">—</span><span id="ld-noise-warning" style="display:none;"> ⚠️</span></span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Rest Cal</span><span class="ld-item-value" id="ld-resting-calories">—</span></div>
+											<div class="ld-card-item" id="ld-ecg-row"><span class="ld-item-label">ECG</span><span class="ld-item-value" id="ld-ecg-result">—</span></div>
+										</div>
+										<div class="ld-workout-stats" id="ld-workout-stats" style="display:none;">
+											<div class="ld-workout-title">📊 Session Stats</div>
+											<div class="ld-card-grid">
+												<div class="ld-card-item"><span class="ld-item-label">Avg HR</span><span class="ld-item-value" id="ld-workout-avg-hr">—</span></div>
+												<div class="ld-card-item"><span class="ld-item-label">Max HR</span><span class="ld-item-value" id="ld-workout-max-hr">—</span></div>
+												<div class="ld-card-item"><span class="ld-item-label">Calories</span><span class="ld-item-value" id="ld-workout-calories">—</span></div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+								<div class="livedata-tab-content" id="tab-device">
+									<div class="ld-card">
+										<div class="ld-card-header"><span class="ld-card-title">📱 iPhone</span><span class="ld-card-badge phone">iPhone</span></div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">Battery</span><span class="ld-item-value" id="ld-device-battery">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Network</span><span class="ld-item-value" id="ld-device-network">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Thermal</span><span class="ld-item-value" id="ld-thermal">—</span></div>
+											<div class="ld-card-item" id="ld-wifi-row"><span class="ld-item-label">WiFi</span><span class="ld-item-value" id="ld-wifi">—</span></div>
+											<div class="ld-card-item" id="ld-carrier-row"><span class="ld-item-label">Carrier</span><span class="ld-item-value" id="ld-carrier">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Model</span><span class="ld-item-value" id="ld-model">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Dark Mode</span><span class="ld-item-value" id="ld-darkmode">—</span></div>
+											<div class="ld-card-item" id="ld-lowpower-row" style="display:none;"><span class="ld-item-label">Low Power</span><span class="ld-item-value" id="ld-lowpower">Enabled</span></div>
+											<div class="ld-card-item" id="ld-vpn-row" style="display:none;"><span class="ld-item-label">VPN</span><span class="ld-item-value" id="ld-vpn">Connected</span></div>
+											<div class="ld-card-item" id="ld-carplay-row" style="display:none;"><span class="ld-item-label">CarPlay</span><span class="ld-item-value" id="ld-carplay">Connected</span></div>
+										</div>
+									</div>
+									<div class="ld-card" id="ld-watch-device-card">
+										<div class="ld-card-header"><span class="ld-card-title">⌚ Apple Watch</span><span class="ld-card-badge" id="ld-watch-status-badge">Offline</span></div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">Status</span><span class="ld-item-value" id="ld-watch">—</span></div>
+											<div class="ld-card-item" id="ld-watch-battery-row"><span class="ld-item-label">Battery</span><span class="ld-item-value" id="ld-watch-battery">—</span></div>
+											<div class="ld-card-item" id="ld-watchos-row"><span class="ld-item-label">watchOS</span><span class="ld-item-value" id="ld-watchos">—</span></div>
+										</div>
+									</div>
+									<div class="ld-card" id="ld-accessories-section">
+										<div class="ld-card-header"><span class="ld-card-title">🎧 Accessories</span></div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">AirPods</span><span class="ld-item-value" id="ld-airpods">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Nearby</span><span class="ld-item-value" id="ld-nearby">—</span></div>
+										</div>
+									</div>
+									<div class="ld-card" id="ld-motion-section">
+										<div class="ld-card-header"><span class="ld-card-title">🧭 Motion Sensors</span></div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">Speed</span><span class="ld-item-value" id="ld-speed">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Altitude</span><span class="ld-item-value" id="ld-altitude">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Heading</span><span class="ld-item-value" id="ld-heading">—</span></div>
+										</div>
+										<div class="ld-sensor-rows">
+											<div class="ld-sensor-row"><span class="ld-sensor-label">Accel</span><span class="ld-sensor-value" id="ld-accel">X:— Y:— Z:—</span></div>
+											<div class="ld-sensor-row"><span class="ld-sensor-label">Gyro</span><span class="ld-sensor-value" id="ld-gyro">X:— Y:— Z:—</span></div>
+										</div>
+									</div>
+								</div>
+								
+								<div class="livedata-tab-content" id="tab-context">
+									<div class="ld-card" id="ld-schedule-section">
+										<div class="ld-card-header"><span class="ld-card-title">📅 Schedule</span></div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">Events Today</span><span class="ld-item-value" id="ld-events-today">—</span></div>
+											<div class="ld-card-item" id="ld-next-event-row"><span class="ld-item-label">Next Event</span><span class="ld-item-value" id="ld-next-event">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Tasks</span><span class="ld-item-value" id="ld-tasks">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Timezone</span><span class="ld-item-value" id="ld-timezone">—</span></div>
+										</div>
+									</div>
+									<div class="ld-card">
+										<div class="ld-card-header"><span class="ld-card-title">🌤️ Weather</span></div>
+										<div class="ld-weather-hero">
+											<span class="ld-weather-icon" id="ld-weather-icon">☀️</span>
+											<div class="ld-weather-temp">
+												<span class="ld-weather-value" id="ld-temp">—°F</span>
+												<span class="ld-weather-condition" id="ld-condition">—</span>
+											</div>
+										</div>
+										<div class="ld-weather-feels" id="ld-feels">Feels like —°F</div>
+										<div class="ld-card-grid">
+											<div class="ld-card-item"><span class="ld-item-label">Humidity</span><span class="ld-item-value" id="ld-humidity">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">UV Index</span><span class="ld-item-value" id="ld-uv">—</span></div>
+											<div class="ld-card-item"><span class="ld-item-label">Wind</span><span class="ld-item-value" id="ld-wind">—</span></div>
+										</div>
+									</div>
+									<div class="ld-card" id="ld-nowplaying-section" style="display:none;">
+										<div class="ld-card-header"><span class="ld-card-title">🎵 Now Playing</span></div>
+										<div class="ld-nowplaying">
+											<span class="ld-nowplaying-icon" id="ld-play-status">▶️</span>
+											<div class="ld-nowplaying-info">
+												<div class="ld-nowplaying-song" id="ld-song">—</div>
+												<div class="ld-nowplaying-artist" id="ld-artist">—</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+							</div>
+							<div class="mac-resize-handle" id="livedata-window-resize"></div>
+						</div>
+						
+						<div class="window mac-window spotify-player" id="spotify-window" style="display:none;">
+							<div class="title-bar" id="spotify-window-header">
+								<button aria-label="Close" class="close" id="spotify-window-close"></button>
+								<h1 class="title"><span class="window-title-text">Luke's Spotify</span></h1>
+								<button aria-label="Resize" class="resize" id="spotify-window-max"></button>
+							</div>
+							<div class="separator"></div>
+							<div class="spotify-content window-pane">
+								<div class="spotify-now-playing">
+									<div class="spotify-album-art">
+										<img id="spotify-album-img" src="" alt="Album Art">
+										<div class="spotify-no-music" id="spotify-no-music">
+											<div class="spotify-icon">&#9835;</div>
+											<div>Not Playing</div>
+										</div>
+									</div>
+									<div class="spotify-info">
+										<div class="spotify-track" id="spotify-track-name">No track playing</div>
+										<div class="spotify-artist" id="spotify-artist-name">-</div>
+										<div class="spotify-album" id="spotify-album-name">-</div>
+									</div>
+								</div>
+								<div class="spotify-progress">
+									<div class="spotify-progress-bar" id="spotify-progress-bar">
+										<div class="spotify-progress-fill" id="spotify-progress-fill"></div>
+									</div>
+									<div class="spotify-times">
+										<span id="spotify-current-time">0:00</span>
+										<span id="spotify-total-time">0:00</span>
+									</div>
+								</div>
+								<div class="spotify-controls">
+									<button class="spotify-btn spotify-btn-shuffle" id="spotify-shuffle" title="Shuffle"><span>&#8646;</span></button>
+									<button class="spotify-btn spotify-btn-prev" id="spotify-prev" title="Previous"><span>&#9198;</span></button>
+									<button class="spotify-btn spotify-btn-play" id="spotify-play" title="Play/Pause"><span id="spotify-play-icon">&#9654;</span></button>
+									<button class="spotify-btn spotify-btn-next" id="spotify-next" title="Next"><span>&#9197;</span></button>
+									<button class="spotify-btn spotify-btn-repeat" id="spotify-repeat" title="Repeat"><span>&#8635;</span></button>
+								</div>
+								<div class="spotify-volume">
+									<span class="spotify-volume-icon">&#128264;</span>
+									<input type="range" id="spotify-volume" min="0" max="100" value="50" class="spotify-volume-slider">
+									<span class="spotify-volume-value" id="spotify-volume-value">50%</span>
+								</div>
+								<div class="spotify-device" id="spotify-device">
+									<span class="spotify-status-dot"></span>
+									<span class="spotify-status-text">Checking...</span>
+								</div>
+								<div class="spotify-divider"></div>
+								<div class="spotify-queue-section">
+									<div class="spotify-section-header">
+										<span>Queue</span>
+										<button class="spotify-btn-small" id="spotify-refresh-queue" title="Refresh">&#8635;</button>
+									</div>
+									<div class="spotify-queue" id="spotify-queue">
+										<div class="spotify-queue-empty">No tracks in queue</div>
+									</div>
+								</div>
+								<div class="spotify-divider"></div>
+								<div class="spotify-search-section">
+									<div class="spotify-section-header"><span>Add to Queue</span></div>
+									<div class="spotify-search">
+										<input type="text" id="spotify-search-input" placeholder="Search for a song..." class="spotify-search-input">
+										<button class="spotify-btn-small" id="spotify-search-btn">&#128269;</button>
+									</div>
+									<div class="spotify-search-results" id="spotify-search-results"></div>
+								</div>
+							</div>
+							<div class="mac-resize-handle" id="spotify-window-resize"></div>
+						</div>
+						
+						<div class="window mac-window pov-window" id="pov-window" style="display:none;">
+							<div class="title-bar" id="pov-window-header">
+								<button aria-label="Close" class="close" id="pov-window-close"></button>
+								<h1 class="title"><span class="window-title-text">🕶️ Luke's POV</span></h1>
+								<button aria-label="Resize" class="resize" id="pov-window-max"></button>
+							</div>
+							<div class="separator"></div>
+							<div class="pov-content window-pane">
+								<div class="pov-image-container">
+									<img id="pov-image" src="" alt="Luke's POV">
+									<div class="pov-no-image" id="pov-no-image">
+										<div class="pov-icon">🕶️</div>
+										<div>No POV Available</div>
+										<div class="pov-hint">Waiting for photo from Meta glasses...</div>
+									</div>
+								</div>
+								<div class="pov-info">
+									<div class="pov-timestamp" id="pov-timestamp">—</div>
+									<div class="pov-status" id="pov-status">
+										<span class="pov-status-dot"></span>
+										<span class="pov-status-text">Checking...</span>
+									</div>
+								</div>
+							</div>
+							<div class="mac-resize-handle" id="pov-window-resize"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="contents lukems-view">
+				<div class="lukems-boot-screen">
+					<div class="lukems-overlay"></div>
+					<img src="../images/lukems-logo.png" alt="LUKE MS" class="lukems-logo" id="lukems-logo">
+					<audio class="lukems-sound" id="lukems-sound" preload="auto">
+						<source src="https://sys.re/files/audio/Boot%20Sounds/Sega%20Megadrive%20-%20Boot.wav" type="audio/wav">
+					</audio>
+					<audio class="lukems-music" id="lukems-music" preload="auto">
+						<source src="../sounds/lukems.m4a" type="audio/mp4">
+					</audio>
+				</div>
+				
+				<div class="lukems-game-screen">
+					<img src="../game/game0.png" alt="Game Background" class="game-layer game-bg" id="game-bg">
+					<img src="../game/game1.png" alt="Game Sun" class="game-layer game-sun" id="game-sun">
+					<img src="../game/game2.png" alt="Game Foreground" class="game-layer game-rise" id="game-rise">
+					<img src="../game/faces/face0.png" alt="Face" class="game-layer game-face" id="game-face">
+					<div class="game-darken-overlay" id="game-darken-overlay"></div>
+					<div class="contact-form-container" id="contact-form-container">
+						<form class="contact-form" id="contact-form">
+							<button class="contact-close-btn" id="contact-close-btn" aria-label="Close" type="button">×</button>
+							<h2 class="contact-form-title">CONTACT</h2>
+							<input type="text" class="contact-input" name="name" placeholder="Name" required>
+							<input type="email" class="contact-input" name="email" placeholder="Email" required>
+							<textarea class="contact-textarea" name="message" placeholder="Message" rows="5" required></textarea>
+							<button type="submit" class="contact-submit">SEND</button>
+							<div class="contact-social">
+								<span class="contact-social-label">or reach out via:</span>
+								<div class="contact-social-links">
+									<a href="https://www.instagram.com/lukehurd/" target="_blank" class="social-link" data-platform="instagram">INSTAGRAM</a>
+									<a href="https://www.threads.net/@lukehurd" target="_blank" class="social-link" data-platform="threads">THREADS</a>
+									<a href="https://bsky.app/profile/lukehurd.bsky.social" target="_blank" class="social-link" data-platform="bluesky">BLUESKY</a>
+									<a href="https://www.linkedin.com/in/lukehurd/" target="_blank" class="social-link" data-platform="linkedin">LINKEDIN</a>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		  </div>
+		</div>
+		<svg height="0" width="0" viewBox="0 0 93.88 76.19">
+		  <clipPath id="crtPath" clipPathUnits="objectBoundingBox" transform="scale(0.01065 0.01312)">
+			<path d="M47.78.5c11.65,0,38,.92,41.81,4,3.59,3,3.79,22.28,3.79,34.19,0,11.67-.08,27.79-3.53,31.24S60.3,75.69,47.78,75.69c-11.2,0-39.89-1.16-44-5.27S.57,52.42.57,38.73.31,8.56,4,4.88,34.77.5,47.78.5Z" />
+		  </clipPath>
+		</svg>
+	<script type="module" src="../js/modules/terminal-app.js"></script>
+	
+	<script>
+		setTimeout(function() {
+			console.log('%c👾 Hey, you opened the console!', 'color: #00ffff; font-size: 16px; font-weight: bold;');
+			console.log('%cFun fact: This entire site is a terminal. You\'re looking at a terminal... inside a terminal.', 'color: #ffffff; font-size: 13px;');
+			console.log('\n%cThings you might not know:', 'color: #ffff00; font-size: 14px; font-weight: bold;');
+			console.log('%c• You can create your own files and directories (try: touch myfile.txt)', 'color: #ffffff; font-size: 12px;');
+			console.log('%c• Your changes persist across visits (localStorage magic)', 'color: #ffffff; font-size: 12px;');
+			console.log('%c• There are two playable text adventure games: "hack" and "too many secrets"', 'color: #ffffff; font-size: 12px;');
+			console.log('%c• The filesystem has easter eggs hidden in it (try: tree)', 'color: #ffffff; font-size: 12px;');
+			console.log('%c• Type "help" to see all available commands', 'color: #ffffff; font-size: 12px;');
+			console.log('\n%c🎮 Try these commands: hack | too many secrets | tree | session', 'color: #00ff00; font-size: 12px; font-family: monospace;');
+		}, 1000);
+	</script>
+	</body>
+</html>
